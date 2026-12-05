@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#96b9df"/><stop offset=".72" stop-color="#e8eff8"/><stop offset="1" stop-color="#a8c3a0"/></linearGradient>
+    <linearGradient id="mount" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4c7197"/><stop offset=".7" stop-color="#7891a6"/><stop offset="1" stop-color="#b5c3cf"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d3c8a7"/><stop offset=".5" stop-color="#9f9272"/><stop offset="1" stop-color="#6f6853"/></linearGradient>
+  </defs>
+  <rect width="760" height="540" fill="url(#sky)"/>
+  <path d="M0 230 95 175l75 34 95-91 92 78 88-112 82 104 86-73 147 103v190H0Z" fill="url(#mount)" opacity=".88"/>
+  <path d="m105 190 65 19 95-91 92 78 88-112 82 104 86-73 147 103-20-10-127-60-87 58-81-103-88 112-90-75-94 89-62-22Z" fill="#edf4f8" opacity=".86"/>
+  <path d="M0 355c95-48 170-24 247-9 98 19 178-38 273-15 86 21 157-5 240-30v239H0Z" fill="#3d7551"/>
+  <path d="M0 402c150-43 250-28 355-5 122 27 245-22 405-50v193H0Z" fill="#668a5a"/>
+  <g transform="translate(235 170)">
+    <path d="M35 240V70h85v170M150 240V35h180v205M360 240V88h82v152" fill="url(#wall)" stroke="#756d57" stroke-width="5"/>
+    <path d="M20 70h116v42H20zm115-35h210v58H135zm210 53h93v53h-93Z" fill="#b9af8f" stroke="#756d57" stroke-width="5"/>
+    <path d="M55 240v-72c0-30 23-52 49-52s49 22 49 52v72M170 240v-92c0-38 31-69 69-69s69 31 69 69v92" fill="#6c5d45" stroke="#544936" stroke-width="6"/>
+    <g fill="#d3c8a7" stroke="#756d57" stroke-width="3">
+      <path d="M0 55h18v18H0zm25 0h18v18H25zm25 0h18v18H50zm25 0h18v18H75zm25 0h18v18h-18zm95-62h18v18h-18zm25 0h18v18h-18zm25 0h18v18h-18zm25 0h18v18h-18zm25 0h18v18h-18zm-150 82h18v18h-18zm30 0h18v18h-18zm30 0h18v18h-18zm30 0h18v18h-18zm30 0h18v18h-18zm85 15h18v18h-18zm25 0h18v18h-18z"/>
+    </g>
+  </g>
+  <g fill="#1d5135"><circle cx="95" cy="385" r="42"/><circle cx="155" cy="410" r="32"/><circle cx="655" cy="390" r="50"/><circle cx="710" cy="420" r="36"/></g>
+  <rect width="760" height="540" fill="url(#sky)" opacity=".08"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef9ff"/><stop offset=".2" stop-color="#718c9c"/><stop offset=".5" stop-color="#f8fdff"/><stop offset=".75" stop-color="#627b8b"/><stop offset="1" stop-color="#d9eaf1"/></linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#17366a"/><stop offset=".5" stop-color="#23619a"/><stop offset="1" stop-color="#0c1d45"/></linearGradient>
+  </defs>
+  <g fill="none" stroke="#2b8fc2" stroke-width="5" opacity=".9"><path d="M0 250h95l28-42 31 82 35-132 38 172 42-110 32 50h88"/></g>
+  <g transform="rotate(-32 350 215)">
+    <path d="M50 190c105 0 180 20 260 82 72 56 139 54 210 18" fill="none" stroke="url(#tube)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M520 290c62-25 108-46 122-76" fill="none" stroke="url(#metal)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M515 292c-6 20-24 31-45 28" fill="none" stroke="#17366a" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(520 255)">
+    <circle r="82" fill="#a9c0cc" opacity=".18"/>
+    <circle r="68" fill="url(#metal)" stroke="#4e6877" stroke-width="5"/>
+    <circle r="48" fill="#b8ccd5" stroke="#eef7fa" stroke-width="6"/>
+    <circle r="30" fill="#829aa6"/>
+  </g>
+</svg>
