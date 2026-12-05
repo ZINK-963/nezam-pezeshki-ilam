@@ -6,7 +6,7 @@ import {
   ArrowDown, ArrowLeft, ArrowUpLeft, Award, BookOpen, CalendarDays, Check,
   ChevronDown, ChevronLeft, Clock3, FileCheck2, FileText, HeartHandshake,
   Hospital, Menu, MessageCircle, Search, ShieldCheck, Stethoscope, Users, X,
-  Bell, Building2, Grid2X2, Headphones, HeartPulse, Megaphone, Plus,
+  Bell, Building2, Grid2X2, Headphones, Megaphone,
   Scale, ClipboardCheck, Play, ChevronRight, UserRound,
 } from 'lucide-react';
 
@@ -134,14 +134,6 @@ function Hero() {
           <img src={asset('/images/hero-castle.svg')} width="760" height="540" alt="قلعه فلک‌الافلاک و کوه‌های ایلام" fetchpriority="high" />
         </picture>
         <div className="castle-calligraphy"><b>استان ایلام</b><strong>سرزمین مهر و محبت</strong><svg viewBox="0 0 230 24" aria-hidden="true"><path d="M8 14c50 12 118 12 212-7" /></svg></div>
-      </motion.div>
-      <motion.div className="stethoscope-visual" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .8, delay: .18 }} aria-hidden="true">
-        <div className="hex-tiles">
-          <span className="hex hex-pulse"><HeartPulse size={31} /></span>
-          <span className="hex hex-plus"><Plus size={38} /></span>
-          <span className="hex hex-users"><Users size={33} /></span>
-        </div>
-        <img src={asset('/images/hero-stethoscope.svg')} width="700" height="430" alt="" />
       </motion.div>
     </div>
   </section>;
