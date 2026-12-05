@@ -40,12 +40,12 @@ function normalizeDigits(value) {
 }
 
 const tariffSources = [
-  { title: 'تعرفه خدمات دندان‌پزشکی ۱۴۰۵ · صفحه ۱', image: asset(asset('/images/tariff-dentistry-1.jpg')), detail: 'خدمات با کدهای D1120 تا D1516؛ تعرفه دندان‌پزشکان عمومی و متخصص، با تفکیک بخش دولتی، خصوصی، عمومی غیردولتی و خیریه.' },
-  { title: 'تعرفه خدمات دندان‌پزشکی ۱۴۰۵ · صفحه ۲', image: asset(asset('/images/tariff-dentistry-2.jpg')), detail: 'ادامه جدول خدمات از کد D1517 تا D2161 و تفکیک تعرفه بر اساس گروه ارائه‌دهنده و نوع مرکز.' },
-  { title: 'سقف تعرفه پرستاری در منزل · صفحه ۱', image: asset(asset('/images/tariff-nursing-ceiling-3.jpg')), detail: 'خدمات پرستاری در منزل در بخش خصوصی؛ جدول کدهای خدمت، شرح و مبلغ به ریال.' },
-  { title: 'سقف تعرفه پرستاری در منزل · صفحه ۲', image: asset(asset('/images/tariff-nursing-ceiling-4.jpg')), detail: 'ادامه خدمات پرستاری در منزل؛ کدهای خدمت، شرایط انجام و مبلغ به ریال.' },
-  { title: 'سقف تعرفه پرستاری در منزل · ادامه جدول خدمات', image: asset(asset('/images/tariff-nursing-ceiling-2.jpg')), detail: 'ادامه ردیف‌های خدمات پرستاری در منزل با کد، شرح و مبلغ مصوب.' },
-  { title: 'سقف تعرفه پرستاری در منزل · سقف استانی و توضیحات', image: asset(asset('/images/tariff-nursing-ceiling-1.jpg')), detail: 'ردیف‌های پایانی جدول، سقف استانی و توضیحات اجرایی سند ارسالی.' },
+  { title: 'تعرفه خدمات دندان‌پزشکی ۱۴۰۵ · صفحه ۱', image: asset('/images/tariff-dentistry-1.jpg'), detail: 'خدمات با کدهای D1120 تا D1516؛ تعرفه دندان‌پزشکان عمومی و متخصص، با تفکیک بخش دولتی، خصوصی، عمومی غیردولتی و خیریه.' },
+  { title: 'تعرفه خدمات دندان‌پزشکی ۱۴۰۵ · صفحه ۲', image: asset('/images/tariff-dentistry-2.jpg'), detail: 'ادامه جدول خدمات از کد D1517 تا D2161 و تفکیک تعرفه بر اساس گروه ارائه‌دهنده و نوع مرکز.' },
+  { title: 'سقف تعرفه پرستاری در منزل · صفحه ۱', image: asset('/images/tariff-nursing-ceiling-3.jpg'), detail: 'خدمات پرستاری در منزل در بخش خصوصی؛ جدول کدهای خدمت، شرح و مبلغ به ریال.' },
+  { title: 'سقف تعرفه پرستاری در منزل · صفحه ۲', image: asset('/images/tariff-nursing-ceiling-4.jpg'), detail: 'ادامه خدمات پرستاری در منزل؛ کدهای خدمت، شرایط انجام و مبلغ به ریال.' },
+  { title: 'سقف تعرفه پرستاری در منزل · ادامه جدول خدمات', image: asset('/images/tariff-nursing-ceiling-2.jpg'), detail: 'ادامه ردیف‌های خدمات پرستاری در منزل با کد، شرح و مبلغ مصوب.' },
+  { title: 'سقف تعرفه پرستاری در منزل · سقف استانی و توضیحات', image: asset('/images/tariff-nursing-ceiling-1.jpg'), detail: 'ردیف‌های پایانی جدول، سقف استانی و توضیحات اجرایی سند ارسالی.' },
 ];
 
 function PageShell({ eyebrow, title, text, children }) {
@@ -70,7 +70,7 @@ function BoardPage() {
   return <PageShell eyebrow="ارکان سازمان" title="هیئت‌مدیره نظام پزشکی ایلام" text="اطلاعات اعضا پس از دریافت فهرست رسمی سازمان تکمیل خواهد شد.">
     <div className="people-grid">
       {boardMembers.map((member, index) => <motion.article className="person-card glass-card" key={member.slug} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .04 }}>
-        <img src={asset(asset(asset('/images/placeholder-person.jpg')))} alt="جای عکس عضو هیئت‌مدیره" />
+        <img src={asset('/images/placeholder-person.jpg')} alt="جای عکس عضو هیئت‌مدیره" />
         <div className="person-copy"><span className="person-role">{member.role}</span><h2>{member.name}</h2><p><GraduationCap size={15} />{member.education}</p><a className="button person-button" href={`#/board/${member.slug}`}>مشاهده سوابق <ArrowLeft size={15} /></a></div>
       </motion.article>)}
     </div>
@@ -83,7 +83,7 @@ function BoardProfile({ slug }) {
   if (!member) return <NotFound />;
   return <PageShell eyebrow="سوابق و اطلاعات" title={member.name} text="صفحه اختصاصی عضو هیئت‌مدیره">
     <article className="profile-panel glass-card">
-      <img src={asset(asset(asset('/images/placeholder-person.jpg')))} alt="جای عکس عضو هیئت‌مدیره" />
+      <img src={asset('/images/placeholder-person.jpg')} alt="جای عکس عضو هیئت‌مدیره" />
       <div><span className="person-role">{member.role}</span><h2>{member.name}</h2><p><GraduationCap size={16} />{member.education}</p><p><BriefcaseBusiness size={16} />سوابق حرفه‌ای پس از تأیید سازمان درج می‌شود.</p><p><BadgeCheck size={16} />اطلاعات عضویت و مسئولیت‌ها در انتظار تکمیل</p><a className="button person-button" href="#/board"><ArrowLeft size={15} /> بازگشت به هیئت‌مدیره</a></div>
     </article>
   </PageShell>;
@@ -93,7 +93,7 @@ function DeputiesPage() {
   return <PageShell eyebrow="ساختار اجرایی" title="معاونت‌های سازمان" text="نمونه دسته‌بندی حوزه‌هاست؛ عناوین نهایی، مسئولان و مسیر ارتباطی پس از تأیید سازمان جایگزین می‌شوند.">
     <div className="deputy-grid">
       {deputies.map((deputy, index) => <motion.a className="deputy-card glass-card" href={`#/deputies/${deputy.slug}`} key={deputy.slug} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .05 }}>
-        <img src={asset(asset(asset('/images/placeholder-person.jpg')))} alt="جای عکس معاون" />
+        <img src={asset('/images/placeholder-person.jpg')} alt="جای عکس معاون" />
         <span className="person-role">معاونت سازمان</span><h2>{deputy.title}</h2><p><UserRound size={15} />{deputy.lead}</p><span className="text-link">شرح وظایف <ArrowLeft size={15} /></span>
       </motion.a>)}
     </div>
@@ -106,7 +106,7 @@ function DeputyProfile({ slug }) {
   if (!deputy) return <NotFound />;
   return <PageShell eyebrow="شرح وظایف و ارتباط" title={deputy.title} text={deputy.lead}>
     <article className="profile-panel glass-card">
-      <img src={asset(asset(asset('/images/placeholder-person.jpg')))} alt="جای عکس معاون" />
+      <img src={asset('/images/placeholder-person.jpg')} alt="جای عکس معاون" />
       <div><span className="person-role">مسئولیت‌ها</span><h2>{deputy.title}</h2><p>{deputy.duties}</p><p><Phone size={16} />شماره تماس مستقیم پس از تأیید سازمان درج می‌شود.</p><a className="button person-button" href="#contact">راهنمایی و مشاوره <ArrowLeft size={15} /></a><a className="plain-back" href="#/deputies">فهرست معاونت‌ها</a></div>
     </article>
   </PageShell>;

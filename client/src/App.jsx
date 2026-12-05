@@ -27,17 +27,17 @@ const newsDate = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
 }).format(new Date());
 
 const news = [
-  { category: 'خبر سازمان', date: newsDate, title: 'در اینجا اخبار مهم سازمان قرار خواهد گرفت', image: asset(asset('/images/placeholder-news.jpg')) },
-  { category: 'خبر سازمان', date: newsDate, title: 'در اینجا اخبار مهم سازمان قرار خواهد گرفت', image: asset(asset('/images/placeholder-news.jpg')) },
-  { category: 'خبر سازمان', date: newsDate, title: 'در اینجا اخبار مهم سازمان قرار خواهد گرفت', image: asset(asset('/images/placeholder-news.jpg')) },
+  { category: 'خبر سازمان', date: newsDate, title: 'در اینجا اخبار مهم سازمان قرار خواهد گرفت', image: asset('/images/placeholder-news.jpg') },
+  { category: 'خبر سازمان', date: newsDate, title: 'در اینجا اخبار مهم سازمان قرار خواهد گرفت', image: asset('/images/placeholder-news.jpg') },
+  { category: 'خبر سازمان', date: newsDate, title: 'در اینجا اخبار مهم سازمان قرار خواهد گرفت', image: asset('/images/placeholder-news.jpg') },
 ];
 
 const showcaseSlides = [
-  { image: asset(asset('/images/placeholder-banner.jpg')), alt: 'جای تصویر بنر سازمان', eyebrow: 'دسترسی آسان و شفاف', title: 'خدمات حرفه‌ای برای جامعه پزشکی', text: 'راهنمای خدمات، مسیر پیگیری و اطلاعات موردنیاز اعضای سازمان در یک نگاه.', action: 'مشاهده خدمات', href: '#services' },
-  { image: asset(asset('/images/placeholder-banner.jpg')), alt: 'جای تصویر بنر سازمان', eyebrow: 'ارکان سازمان', title: 'آشنایی با هیئت‌مدیره', text: 'اطلاعات و سوابق اعضا در صفحه اختصاصی هر عضو، پس از تأیید سازمان.', action: 'مشاهده هیئت‌مدیره', href: '#/board' },
-  { image: asset(asset('/images/placeholder-banner.jpg')), alt: 'جای تصویر بنر سازمان', eyebrow: 'ابلاغیه‌های ۱۴۰۵', title: 'تعرفه‌های خدمات پزشکی', text: 'جدول تعرفه و تصویر اسناد ارسالی را در قالبی خوانا و قابل بررسی ببینید.', action: 'مشاهده تعرفه‌ها', href: '#/tariffs' },
-  { image: asset(asset('/images/placeholder-banner.jpg')), alt: 'جای تصویر بنر سازمان', eyebrow: 'ساختار سازمان', title: 'معاونت‌ها و شرح وظایف', text: 'معرفی معاونت‌های سازمان، حوزه مسئولیت و مسیر ارتباط برای دریافت راهنمایی.', action: 'معرفی معاونت‌ها', href: '#/deputies' },
-  { image: asset(asset('/images/placeholder-banner.jpg')), alt: 'جای تصویر بنر سازمان', eyebrow: 'همراه جامعه پزشکی', title: 'ثبت‌نام پزشکان', text: 'پروفایل حرفه‌ای خود را ثبت کنید؛ نمایش عمومی پس از بررسی مدارک انجام می‌شود.', action: 'ثبت‌نام پزشک', href: '#/doctor-register' },
+  { image: asset('/images/placeholder-banner.jpg'), alt: 'جای تصویر بنر سازمان', eyebrow: 'دسترسی آسان و شفاف', title: 'خدمات حرفه‌ای برای جامعه پزشکی', text: 'راهنمای خدمات، مسیر پیگیری و اطلاعات موردنیاز اعضای سازمان در یک نگاه.', action: 'مشاهده خدمات', href: '#services' },
+  { image: asset('/images/placeholder-banner.jpg'), alt: 'جای تصویر بنر سازمان', eyebrow: 'ارکان سازمان', title: 'آشنایی با هیئت‌مدیره', text: 'اطلاعات و سوابق اعضا در صفحه اختصاصی هر عضو، پس از تأیید سازمان.', action: 'مشاهده هیئت‌مدیره', href: '#/board' },
+  { image: asset('/images/placeholder-banner.jpg'), alt: 'جای تصویر بنر سازمان', eyebrow: 'ابلاغیه‌های ۱۴۰۵', title: 'تعرفه‌های خدمات پزشکی', text: 'جدول تعرفه و تصویر اسناد ارسالی را در قالبی خوانا و قابل بررسی ببینید.', action: 'مشاهده تعرفه‌ها', href: '#/tariffs' },
+  { image: asset('/images/placeholder-banner.jpg'), alt: 'جای تصویر بنر سازمان', eyebrow: 'ساختار سازمان', title: 'معاونت‌ها و شرح وظایف', text: 'معرفی معاونت‌های سازمان، حوزه مسئولیت و مسیر ارتباط برای دریافت راهنمایی.', action: 'معرفی معاونت‌ها', href: '#/deputies' },
+  { image: asset('/images/placeholder-banner.jpg'), alt: 'جای تصویر بنر سازمان', eyebrow: 'همراه جامعه پزشکی', title: 'ثبت‌نام پزشکان', text: 'پروفایل حرفه‌ای خود را ثبت کنید؛ نمایش عمومی پس از بررسی مدارک انجام می‌شود.', action: 'ثبت‌نام پزشک', href: '#/doctor-register' },
 ];
 
 const events = [
@@ -57,7 +57,7 @@ function normalizeDigits(value) {
 
 function Logo() {
   return <a className="brand" href="#home" aria-label="صفحه اصلی نظام پزشکی ایلام">
-    <img className="brand-emblem" src={asset(asset(asset('/images/IRIMC_logo.png')))} width="56" height="56" alt="نشان سازمان نظام پزشکی جمهوری اسلامی ایران" />
+    <img className="brand-emblem" src={asset('/images/IRIMC_logo.png')} width="56" height="56" alt="نشان سازمان نظام پزشکی جمهوری اسلامی ایران" />
     <span className="brand-divider" aria-hidden="true" />
     <span className="brand-copy"><strong>سازمان نظام پزشکی</strong><small>جمهوری اسلامی ایران</small><b>استان ایلام</b></span>
   </a>;
@@ -103,7 +103,7 @@ function Header() {
     </div>
     {redirecting && <motion.div className="redirect-overlay" initial={{ opacity: 0 }} animate={{ opacity: redirectExit ? 0 : 1 }} transition={{ duration: .42, ease: 'easeInOut' }} role="status" aria-live="polite">
       <motion.div className="redirect-card" initial={{ opacity: 0, y: 22, scale: .96 }} animate={{ opacity: redirectExit ? 0 : 1, y: redirectExit ? -12 : 0, scale: redirectExit ? .97 : 1 }} transition={{ duration: .42, ease: 'easeOut' }}>
-        <img src={asset(asset(asset('/images/IRIMC_logo.png')))} width="104" height="104" alt="لوگوی سازمان نظام پزشکی" />
+        <img src={asset('/images/IRIMC_logo.png')} width="104" height="104" alt="لوگوی سازمان نظام پزشکی" />
         <span className="redirect-orbit" aria-hidden="true" />
         <h2>در حال انتقال</h2>
         <p>به صفحه اصلی سازمان نظام پزشکی کل کشور ارجاع داده شدید ...</p>
@@ -130,8 +130,8 @@ function Hero() {
       </motion.div>
       <motion.div className="hero-visual" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .75, delay: .12 }}>
         <picture className="castle-picture">
-          <source srcSet={asset(asset(asset('/images/hero-castle.svg')))} type="image/svg+xml" />
-          <img src={asset(asset(asset('/images/hero-castle.svg')))} width="760" height="540" alt="قلعه فلک‌الافلاک و کوه‌های ایلام" fetchpriority="high" />
+          <source srcSet={asset('/images/hero-castle.svg')} type="image/svg+xml" />
+          <img src={asset('/images/hero-castle.svg')} width="760" height="540" alt="قلعه فلک‌الافلاک و کوه‌های ایلام" fetchpriority="high" />
         </picture>
         <div className="castle-calligraphy"><b>استان ایلام</b><strong>سرزمین مهر و محبت</strong><svg viewBox="0 0 230 24" aria-hidden="true"><path d="M8 14c50 12 118 12 212-7" /></svg></div>
       </motion.div>
@@ -141,7 +141,7 @@ function Hero() {
           <span className="hex hex-plus"><Plus size={38} /></span>
           <span className="hex hex-users"><Users size={33} /></span>
         </div>
-        <img src={asset(asset(asset('/images/hero-stethoscope.svg')))} width="700" height="430" alt="" />
+        <img src={asset('/images/hero-stethoscope.svg')} width="700" height="430" alt="" />
       </motion.div>
     </div>
   </section>;
@@ -307,7 +307,7 @@ function About() {
     </div>
     <div className="about-copy"><h2><span />درباره سازمان نظام پزشکی ایلام</h2><p>سازمان نظام پزشکی استان ایلام به عنوان نهاد صنفی و نظارتی، با هدف ارتقاء سطح سلامت جامعه و حمایت از جامعه پزشکی، در راستای توسعه خدمات بهداشتی و درمانی در استان فعالیت می‌نماید.</p><a className="button about-button" href="https://www.irimc.org/" target="_blank" rel="noreferrer">بیشتر بدانید <ChevronLeft size={16} /></a></div>
     <div className="about-image">
-      <img src={asset(asset(asset('/images/building.webp')))} width="600" height="215" alt="ساختمان سازمان نظام پزشکی ایلام" loading="lazy" />
+      <img src={asset('/images/building.webp')} width="600" height="215" alt="ساختمان سازمان نظام پزشکی ایلام" loading="lazy" />
       <button className="slider-prev" type="button" aria-label="تصویر قبلی"><ChevronRight size={21} /></button>
       <button className="slider-play" type="button" aria-label="پخش تصاویر"><Play size={21} fill="currentColor" /></button>
     </div>
@@ -399,7 +399,7 @@ function App() {
     <AnimatePresence>
       {siteLoading && <motion.div className="site-loading" role="status" aria-live="polite" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .85, ease: 'easeInOut' }}>
         <motion.div className="site-loading-card" initial={{ opacity: 0, y: 16, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: .98 }} transition={{ duration: .65, ease: 'easeInOut' }}>
-          <img src={asset(asset(asset('/images/IRIMC_logo.png')))} width="112" height="112" alt="لوگوی سازمان نظام پزشکی" />
+          <img src={asset('/images/IRIMC_logo.png')} width="112" height="112" alt="لوگوی سازمان نظام پزشکی" />
           <h1>سازمان نظام پزشکی استان ایلام</h1>
           <div className="site-loading-bar" aria-hidden="true"><span /></div>
         </motion.div>
