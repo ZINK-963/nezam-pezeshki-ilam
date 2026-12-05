@@ -1,4 +1,4 @@
-﻿const asset = (path) => ${import.meta.env.BASE_URL};
+﻿const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
