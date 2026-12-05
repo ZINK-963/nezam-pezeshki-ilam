@@ -5089,3 +5089,14 @@ img.doctor-avatar {
 }
 
 
+
+/* Global Persian font enforcement */
+html,
+body,
+#root,
+button,
+input,
+select,
+textarea {
+  font-family: "Vazirmatn", Tahoma, system-ui, sans-serif !important;
+}
