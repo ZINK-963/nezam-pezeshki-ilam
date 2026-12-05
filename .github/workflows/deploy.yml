@@ -32,7 +32,7 @@ jobs:
         run: npm ci
 
       - name: Build React frontend
-        run: npm run build -w client -- --base=/nezam-pezeshki-ilam/
+        run: npm run build -w client
 
       - name: Upload frontend artifact
         uses: actions/upload-pages-artifact@v3
@@ -49,3 +49,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
