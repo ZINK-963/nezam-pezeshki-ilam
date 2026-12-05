@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --navy-900: #0f1b4d;
   --navy-700: #1b2a6b;
   --text-muted: #4a5578;
@@ -254,7 +254,7 @@ button {
   min-height: 560px;
   margin-top: 0;
   overflow: hidden;
-  background: #eaf0ff url("/images/hero-ilam-banner-desktop.png") center 43% / cover
+  background: #eaf0ff url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png") center 43% / cover
     no-repeat;
 }
 .hero:before {
@@ -2029,7 +2029,7 @@ button {
   .hero {
     height: 600px;
     min-height: 600px;
-    background-image: url("/images/hero-ilam-banner-desktop.png");
+    background-image: url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png");
     background-size: cover;
     background-position: center 36%;
   }
@@ -2089,7 +2089,7 @@ button {
 
 /* Final image fitting and responsive polish */
 .hero {
-  background-image: url("/images/hero-ilam-banner-desktop.png");
+  background-image: url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png");
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -2646,7 +2646,7 @@ button,
   .hero {
     height: 610px;
     min-height: 610px;
-    background-image: url("/images/hero-ilam-banner-desktop.png");
+    background-image: url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png");
     background-size: cover;
     background-position: center 42%;
   }
@@ -2719,7 +2719,7 @@ button,
   .hero {
     height: 590px;
     min-height: 590px;
-    background-image: url("/images/hero-ilam-banner-desktop.png");
+    background-image: url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png");
     background-size: cover;
     background-position: center 38%;
   }
@@ -4827,7 +4827,7 @@ img.doctor-avatar {
     isolation: isolate;
     overflow: hidden;
     box-shadow: none;
-    background-image: url("/images/hero-ilam-banner-desktop.png");
+    background-image: url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png");
     background-position: center center;
     background-size: 100% 100%;
     background-repeat: no-repeat;
@@ -5087,3 +5087,4 @@ img.doctor-avatar {
     color: #2563eb;
   }
 }
+
