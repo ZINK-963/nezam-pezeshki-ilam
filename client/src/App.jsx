@@ -27,17 +27,17 @@ const newsDate = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
 }).format(new Date());
 
 const news = [
-  { category: 'Ø®Ø¨Ø± Ø³Ø§Ø²Ù…Ø§Ù†', date: newsDate, title: 'Ø¯Ø± Ø§ÛŒÙ†Ø¬Ø§ Ø§Ø®Ø¨Ø§Ø± Ù…Ù‡Ù… Ø³Ø§Ø²Ù…Ø§Ù† Ù‚Ø±Ø§Ø± Ø®ÙˆØ§Ù‡Ø¯ Ú¯Ø±ÙØª', image: asset('/images/placeholder-news.jpg') },
-  { category: 'Ø®Ø¨Ø± Ø³Ø§Ø²Ù…Ø§Ù†', date: newsDate, title: 'Ø¯Ø± Ø§ÛŒÙ†Ø¬Ø§ Ø§Ø®Ø¨Ø§Ø± Ù…Ù‡Ù… Ø³Ø§Ø²Ù…Ø§Ù† Ù‚Ø±Ø§Ø± Ø®ÙˆØ§Ù‡Ø¯ Ú¯Ø±ÙØª', image: asset('/images/placeholder-news.jpg') },
-  { category: 'Ø®Ø¨Ø± Ø³Ø§Ø²Ù…Ø§Ù†', date: newsDate, title: 'Ø¯Ø± Ø§ÛŒÙ†Ø¬Ø§ Ø§Ø®Ø¨Ø§Ø± Ù…Ù‡Ù… Ø³Ø§Ø²Ù…Ø§Ù† Ù‚Ø±Ø§Ø± Ø®ÙˆØ§Ù‡Ø¯ Ú¯Ø±ÙØª', image: asset('/images/placeholder-news.jpg') },
+  { category: 'Ø®Ø¨Ø± Ø³Ø§Ø²Ù…Ø§Ù†', date: newsDate, title: 'Ø¯Ø± Ø§ÛŒÙ†Ø¬Ø§ Ø§Ø®Ø¨Ø§Ø± Ù…Ù‡Ù… Ø³Ø§Ø²Ù…Ø§Ù† Ù‚Ø±Ø§Ø± Ø®ÙˆØ§Ù‡Ø¯ Ú¯Ø±ÙØª', image: asset(asset('/images/placeholder-news.jpg')) },
+  { category: 'Ø®Ø¨Ø± Ø³Ø§Ø²Ù…Ø§Ù†', date: newsDate, title: 'Ø¯Ø± Ø§ÛŒÙ†Ø¬Ø§ Ø§Ø®Ø¨Ø§Ø± Ù…Ù‡Ù… Ø³Ø§Ø²Ù…Ø§Ù† Ù‚Ø±Ø§Ø± Ø®ÙˆØ§Ù‡Ø¯ Ú¯Ø±ÙØª', image: asset(asset('/images/placeholder-news.jpg')) },
+  { category: 'Ø®Ø¨Ø± Ø³Ø§Ø²Ù…Ø§Ù†', date: newsDate, title: 'Ø¯Ø± Ø§ÛŒÙ†Ø¬Ø§ Ø§Ø®Ø¨Ø§Ø± Ù…Ù‡Ù… Ø³Ø§Ø²Ù…Ø§Ù† Ù‚Ø±Ø§Ø± Ø®ÙˆØ§Ù‡Ø¯ Ú¯Ø±ÙØª', image: asset(asset('/images/placeholder-news.jpg')) },
 ];
 
 const showcaseSlides = [
-  { image: asset('/images/placeholder-banner.jpg'), alt: 'Ø¬Ø§ÛŒ ØªØµÙˆÛŒØ± Ø¨Ù†Ø± Ø³Ø§Ø²Ù…Ø§Ù†', eyebrow: 'Ø¯Ø³ØªØ±Ø³ÛŒ Ø¢Ø³Ø§Ù† Ùˆ Ø´ÙØ§Ù', title: 'Ø®Ø¯Ù…Ø§Øª Ø­Ø±ÙÙ‡â€ŒØ§ÛŒ Ø¨Ø±Ø§ÛŒ Ø¬Ø§Ù…Ø¹Ù‡ Ù¾Ø²Ø´Ú©ÛŒ', text: 'Ø±Ø§Ù‡Ù†Ù…Ø§ÛŒ Ø®Ø¯Ù…Ø§ØªØŒ Ù…Ø³ÛŒØ± Ù¾ÛŒÚ¯ÛŒØ±ÛŒ Ùˆ Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ù…ÙˆØ±Ø¯Ù†ÛŒØ§Ø² Ø§Ø¹Ø¶Ø§ÛŒ Ø³Ø§Ø²Ù…Ø§Ù† Ø¯Ø± ÛŒÚ© Ù†Ú¯Ø§Ù‡.', action: 'Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ø®Ø¯Ù…Ø§Øª', href: '#services' },
-  { image: asset('/images/placeholder-banner.jpg'), alt: 'Ø¬Ø§ÛŒ ØªØµÙˆÛŒØ± Ø¨Ù†Ø± Ø³Ø§Ø²Ù…Ø§Ù†', eyebrow: 'Ø§Ø±Ú©Ø§Ù† Ø³Ø§Ø²Ù…Ø§Ù†', title: 'Ø¢Ø´Ù†Ø§ÛŒÛŒ Ø¨Ø§ Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡', text: 'Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ùˆ Ø³ÙˆØ§Ø¨Ù‚ Ø§Ø¹Ø¶Ø§ Ø¯Ø± ØµÙØ­Ù‡ Ø§Ø®ØªØµØ§ØµÛŒ Ù‡Ø± Ø¹Ø¶ÙˆØŒ Ù¾Ø³ Ø§Ø² ØªØ£ÛŒÛŒØ¯ Ø³Ø§Ø²Ù…Ø§Ù†.', action: 'Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡', href: '#/board' },
-  { image: asset('/images/placeholder-banner.jpg'), alt: 'Ø¬Ø§ÛŒ ØªØµÙˆÛŒØ± Ø¨Ù†Ø± Ø³Ø§Ø²Ù…Ø§Ù†', eyebrow: 'Ø§Ø¨Ù„Ø§ØºÛŒÙ‡â€ŒÙ‡Ø§ÛŒ Û±Û´Û°Ûµ', title: 'ØªØ¹Ø±ÙÙ‡â€ŒÙ‡Ø§ÛŒ Ø®Ø¯Ù…Ø§Øª Ù¾Ø²Ø´Ú©ÛŒ', text: 'Ø¬Ø¯ÙˆÙ„ ØªØ¹Ø±ÙÙ‡ Ùˆ ØªØµÙˆÛŒØ± Ø§Ø³Ù†Ø§Ø¯ Ø§Ø±Ø³Ø§Ù„ÛŒ Ø±Ø§ Ø¯Ø± Ù‚Ø§Ù„Ø¨ÛŒ Ø®ÙˆØ§Ù†Ø§ Ùˆ Ù‚Ø§Ø¨Ù„ Ø¨Ø±Ø±Ø³ÛŒ Ø¨Ø¨ÛŒÙ†ÛŒØ¯.', action: 'Ù…Ø´Ø§Ù‡Ø¯Ù‡ ØªØ¹Ø±ÙÙ‡â€ŒÙ‡Ø§', href: '#/tariffs' },
-  { image: asset('/images/placeholder-banner.jpg'), alt: 'Ø¬Ø§ÛŒ ØªØµÙˆÛŒØ± Ø¨Ù†Ø± Ø³Ø§Ø²Ù…Ø§Ù†', eyebrow: 'Ø³Ø§Ø®ØªØ§Ø± Ø³Ø§Ø²Ù…Ø§Ù†', title: 'Ù…Ø¹Ø§ÙˆÙ†Øªâ€ŒÙ‡Ø§ Ùˆ Ø´Ø±Ø­ ÙˆØ¸Ø§ÛŒÙ', text: 'Ù…Ø¹Ø±ÙÛŒ Ù…Ø¹Ø§ÙˆÙ†Øªâ€ŒÙ‡Ø§ÛŒ Ø³Ø§Ø²Ù…Ø§Ù†ØŒ Ø­ÙˆØ²Ù‡ Ù…Ø³Ø¦ÙˆÙ„ÛŒØª Ùˆ Ù…Ø³ÛŒØ± Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø±Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØª Ø±Ø§Ù‡Ù†Ù…Ø§ÛŒÛŒ.', action: 'Ù…Ø¹Ø±ÙÛŒ Ù…Ø¹Ø§ÙˆÙ†Øªâ€ŒÙ‡Ø§', href: '#/deputies' },
-  { image: asset('/images/placeholder-banner.jpg'), alt: 'Ø¬Ø§ÛŒ ØªØµÙˆÛŒØ± Ø¨Ù†Ø± Ø³Ø§Ø²Ù…Ø§Ù†', eyebrow: 'Ù‡Ù…Ø±Ø§Ù‡ Ø¬Ø§Ù…Ø¹Ù‡ Ù¾Ø²Ø´Ú©ÛŒ', title: 'Ø«Ø¨Øªâ€ŒÙ†Ø§Ù… Ù¾Ø²Ø´Ú©Ø§Ù†', text: 'Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ø­Ø±ÙÙ‡â€ŒØ§ÛŒ Ø®ÙˆØ¯ Ø±Ø§ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯Ø› Ù†Ù…Ø§ÛŒØ´ Ø¹Ù…ÙˆÙ…ÛŒ Ù¾Ø³ Ø§Ø² Ø¨Ø±Ø±Ø³ÛŒ Ù…Ø¯Ø§Ø±Ú© Ø§Ù†Ø¬Ø§Ù… Ù…ÛŒâ€ŒØ´ÙˆØ¯.', action: 'Ø«Ø¨Øªâ€ŒÙ†Ø§Ù… Ù¾Ø²Ø´Ú©', href: '#/doctor-register' },
+  { image: asset(asset('/images/placeholder-banner.jpg')), alt: 'Ø¬Ø§ÛŒ ØªØµÙˆÛŒØ± Ø¨Ù†Ø± Ø³Ø§Ø²Ù…Ø§Ù†', eyebrow: 'Ø¯Ø³ØªØ±Ø³ÛŒ Ø¢Ø³Ø§Ù† Ùˆ Ø´ÙØ§Ù', title: 'Ø®Ø¯Ù…Ø§Øª Ø­Ø±ÙÙ‡â€ŒØ§ÛŒ Ø¨Ø±Ø§ÛŒ Ø¬Ø§Ù…Ø¹Ù‡ Ù¾Ø²Ø´Ú©ÛŒ', text: 'Ø±Ø§Ù‡Ù†Ù…Ø§ÛŒ Ø®Ø¯Ù…Ø§ØªØŒ Ù…Ø³ÛŒØ± Ù¾ÛŒÚ¯ÛŒØ±ÛŒ Ùˆ Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ù…ÙˆØ±Ø¯Ù†ÛŒØ§Ø² Ø§Ø¹Ø¶Ø§ÛŒ Ø³Ø§Ø²Ù…Ø§Ù† Ø¯Ø± ÛŒÚ© Ù†Ú¯Ø§Ù‡.', action: 'Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ø®Ø¯Ù…Ø§Øª', href: '#services' },
+  { image: asset(asset('/images/placeholder-banner.jpg')), alt: 'Ø¬Ø§ÛŒ ØªØµÙˆÛŒØ± Ø¨Ù†Ø± Ø³Ø§Ø²Ù…Ø§Ù†', eyebrow: 'Ø§Ø±Ú©Ø§Ù† Ø³Ø§Ø²Ù…Ø§Ù†', title: 'Ø¢Ø´Ù†Ø§ÛŒÛŒ Ø¨Ø§ Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡', text: 'Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ùˆ Ø³ÙˆØ§Ø¨Ù‚ Ø§Ø¹Ø¶Ø§ Ø¯Ø± ØµÙØ­Ù‡ Ø§Ø®ØªØµØ§ØµÛŒ Ù‡Ø± Ø¹Ø¶ÙˆØŒ Ù¾Ø³ Ø§Ø² ØªØ£ÛŒÛŒØ¯ Ø³Ø§Ø²Ù…Ø§Ù†.', action: 'Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡', href: '#/board' },
+  { image: asset(asset('/images/placeholder-banner.jpg')), alt: 'Ø¬Ø§ÛŒ ØªØµÙˆÛŒØ± Ø¨Ù†Ø± Ø³Ø§Ø²Ù…Ø§Ù†', eyebrow: 'Ø§Ø¨Ù„Ø§ØºÛŒÙ‡â€ŒÙ‡Ø§ÛŒ Û±Û´Û°Ûµ', title: 'ØªØ¹Ø±ÙÙ‡â€ŒÙ‡Ø§ÛŒ Ø®Ø¯Ù…Ø§Øª Ù¾Ø²Ø´Ú©ÛŒ', text: 'Ø¬Ø¯ÙˆÙ„ ØªØ¹Ø±ÙÙ‡ Ùˆ ØªØµÙˆÛŒØ± Ø§Ø³Ù†Ø§Ø¯ Ø§Ø±Ø³Ø§Ù„ÛŒ Ø±Ø§ Ø¯Ø± Ù‚Ø§Ù„Ø¨ÛŒ Ø®ÙˆØ§Ù†Ø§ Ùˆ Ù‚Ø§Ø¨Ù„ Ø¨Ø±Ø±Ø³ÛŒ Ø¨Ø¨ÛŒÙ†ÛŒØ¯.', action: 'Ù…Ø´Ø§Ù‡Ø¯Ù‡ ØªØ¹Ø±ÙÙ‡â€ŒÙ‡Ø§', href: '#/tariffs' },
+  { image: asset(asset('/images/placeholder-banner.jpg')), alt: 'Ø¬Ø§ÛŒ ØªØµÙˆÛŒØ± Ø¨Ù†Ø± Ø³Ø§Ø²Ù…Ø§Ù†', eyebrow: 'Ø³Ø§Ø®ØªØ§Ø± Ø³Ø§Ø²Ù…Ø§Ù†', title: 'Ù…Ø¹Ø§ÙˆÙ†Øªâ€ŒÙ‡Ø§ Ùˆ Ø´Ø±Ø­ ÙˆØ¸Ø§ÛŒÙ', text: 'Ù…Ø¹Ø±ÙÛŒ Ù…Ø¹Ø§ÙˆÙ†Øªâ€ŒÙ‡Ø§ÛŒ Ø³Ø§Ø²Ù…Ø§Ù†ØŒ Ø­ÙˆØ²Ù‡ Ù…Ø³Ø¦ÙˆÙ„ÛŒØª Ùˆ Ù…Ø³ÛŒØ± Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø±Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØª Ø±Ø§Ù‡Ù†Ù…Ø§ÛŒÛŒ.', action: 'Ù…Ø¹Ø±ÙÛŒ Ù…Ø¹Ø§ÙˆÙ†Øªâ€ŒÙ‡Ø§', href: '#/deputies' },
+  { image: asset(asset('/images/placeholder-banner.jpg')), alt: 'Ø¬Ø§ÛŒ ØªØµÙˆÛŒØ± Ø¨Ù†Ø± Ø³Ø§Ø²Ù…Ø§Ù†', eyebrow: 'Ù‡Ù…Ø±Ø§Ù‡ Ø¬Ø§Ù…Ø¹Ù‡ Ù¾Ø²Ø´Ú©ÛŒ', title: 'Ø«Ø¨Øªâ€ŒÙ†Ø§Ù… Ù¾Ø²Ø´Ú©Ø§Ù†', text: 'Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ø­Ø±ÙÙ‡â€ŒØ§ÛŒ Ø®ÙˆØ¯ Ø±Ø§ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯Ø› Ù†Ù…Ø§ÛŒØ´ Ø¹Ù…ÙˆÙ…ÛŒ Ù¾Ø³ Ø§Ø² Ø¨Ø±Ø±Ø³ÛŒ Ù…Ø¯Ø§Ø±Ú© Ø§Ù†Ø¬Ø§Ù… Ù…ÛŒâ€ŒØ´ÙˆØ¯.', action: 'Ø«Ø¨Øªâ€ŒÙ†Ø§Ù… Ù¾Ø²Ø´Ú©', href: '#/doctor-register' },
 ];
 
 const events = [
@@ -57,7 +57,7 @@ function normalizeDigits(value) {
 
 function Logo() {
   return <a className="brand" href="#home" aria-label="ØµÙØ­Ù‡ Ø§ØµÙ„ÛŒ Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ Ø§ÛŒÙ„Ø§Ù…">
-    <img className="brand-emblem" src={asset(asset('/images/IRIMC_logo.png'))} width="56" height="56" alt="Ù†Ø´Ø§Ù† Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ Ø¬Ù…Ù‡ÙˆØ±ÛŒ Ø§Ø³Ù„Ø§Ù…ÛŒ Ø§ÛŒØ±Ø§Ù†" />
+    <img className="brand-emblem" src={asset(asset(asset('/images/IRIMC_logo.png')))} width="56" height="56" alt="Ù†Ø´Ø§Ù† Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ Ø¬Ù…Ù‡ÙˆØ±ÛŒ Ø§Ø³Ù„Ø§Ù…ÛŒ Ø§ÛŒØ±Ø§Ù†" />
     <span className="brand-divider" aria-hidden="true" />
     <span className="brand-copy"><strong>Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ</strong><small>Ø¬Ù…Ù‡ÙˆØ±ÛŒ Ø§Ø³Ù„Ø§Ù…ÛŒ Ø§ÛŒØ±Ø§Ù†</small><b>Ø§Ø³ØªØ§Ù† Ø§ÛŒÙ„Ø§Ù…</b></span>
   </a>;
@@ -103,7 +103,7 @@ function Header() {
     </div>
     {redirecting && <motion.div className="redirect-overlay" initial={{ opacity: 0 }} animate={{ opacity: redirectExit ? 0 : 1 }} transition={{ duration: .42, ease: 'easeInOut' }} role="status" aria-live="polite">
       <motion.div className="redirect-card" initial={{ opacity: 0, y: 22, scale: .96 }} animate={{ opacity: redirectExit ? 0 : 1, y: redirectExit ? -12 : 0, scale: redirectExit ? .97 : 1 }} transition={{ duration: .42, ease: 'easeOut' }}>
-        <img src={asset(asset('/images/IRIMC_logo.png'))} width="104" height="104" alt="Ù„ÙˆÚ¯ÙˆÛŒ Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ" />
+        <img src={asset(asset(asset('/images/IRIMC_logo.png')))} width="104" height="104" alt="Ù„ÙˆÚ¯ÙˆÛŒ Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ" />
         <span className="redirect-orbit" aria-hidden="true" />
         <h2>Ø¯Ø± Ø­Ø§Ù„ Ø§Ù†ØªÙ‚Ø§Ù„</h2>
         <p>Ø¨Ù‡ ØµÙØ­Ù‡ Ø§ØµÙ„ÛŒ Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ Ú©Ù„ Ú©Ø´ÙˆØ± Ø§Ø±Ø¬Ø§Ø¹ Ø¯Ø§Ø¯Ù‡ Ø´Ø¯ÛŒØ¯ ...</p>
@@ -130,8 +130,8 @@ function Hero() {
       </motion.div>
       <motion.div className="hero-visual" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .75, delay: .12 }}>
         <picture className="castle-picture">
-          <source srcSet={asset(asset('/images/hero-castle.svg'))} type="image/svg+xml" />
-          <img src={asset(asset('/images/hero-castle.svg'))} width="760" height="540" alt="Ù‚Ù„Ø¹Ù‡ ÙÙ„Ú©â€ŒØ§Ù„Ø§ÙÙ„Ø§Ú© Ùˆ Ú©ÙˆÙ‡â€ŒÙ‡Ø§ÛŒ Ø§ÛŒÙ„Ø§Ù…" fetchpriority="high" />
+          <source srcSet={asset(asset(asset('/images/hero-castle.svg')))} type="image/svg+xml" />
+          <img src={asset(asset(asset('/images/hero-castle.svg')))} width="760" height="540" alt="Ù‚Ù„Ø¹Ù‡ ÙÙ„Ú©â€ŒØ§Ù„Ø§ÙÙ„Ø§Ú© Ùˆ Ú©ÙˆÙ‡â€ŒÙ‡Ø§ÛŒ Ø§ÛŒÙ„Ø§Ù…" fetchpriority="high" />
         </picture>
         <div className="castle-calligraphy"><b>Ø§Ø³ØªØ§Ù† Ø§ÛŒÙ„Ø§Ù…</b><strong>Ø³Ø±Ø²Ù…ÛŒÙ† Ù…Ù‡Ø± Ùˆ Ù…Ø­Ø¨Øª</strong><svg viewBox="0 0 230 24" aria-hidden="true"><path d="M8 14c50 12 118 12 212-7" /></svg></div>
       </motion.div>
@@ -141,7 +141,7 @@ function Hero() {
           <span className="hex hex-plus"><Plus size={38} /></span>
           <span className="hex hex-users"><Users size={33} /></span>
         </div>
-        <img src={asset(asset('/images/hero-stethoscope.svg'))} width="700" height="430" alt="" />
+        <img src={asset(asset(asset('/images/hero-stethoscope.svg')))} width="700" height="430" alt="" />
       </motion.div>
     </div>
   </section>;
@@ -307,7 +307,7 @@ function About() {
     </div>
     <div className="about-copy"><h2><span />Ø¯Ø±Ø¨Ø§Ø±Ù‡ Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ Ø§ÛŒÙ„Ø§Ù…</h2><p>Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ Ø§Ø³ØªØ§Ù† Ø§ÛŒÙ„Ø§Ù… Ø¨Ù‡ Ø¹Ù†ÙˆØ§Ù† Ù†Ù‡Ø§Ø¯ ØµÙ†ÙÛŒ Ùˆ Ù†Ø¸Ø§Ø±ØªÛŒØŒ Ø¨Ø§ Ù‡Ø¯Ù Ø§Ø±ØªÙ‚Ø§Ø¡ Ø³Ø·Ø­ Ø³Ù„Ø§Ù…Øª Ø¬Ø§Ù…Ø¹Ù‡ Ùˆ Ø­Ù…Ø§ÛŒØª Ø§Ø² Ø¬Ø§Ù…Ø¹Ù‡ Ù¾Ø²Ø´Ú©ÛŒØŒ Ø¯Ø± Ø±Ø§Ø³ØªØ§ÛŒ ØªÙˆØ³Ø¹Ù‡ Ø®Ø¯Ù…Ø§Øª Ø¨Ù‡Ø¯Ø§Ø´ØªÛŒ Ùˆ Ø¯Ø±Ù…Ø§Ù†ÛŒ Ø¯Ø± Ø§Ø³ØªØ§Ù† ÙØ¹Ø§Ù„ÛŒØª Ù…ÛŒâ€ŒÙ†Ù…Ø§ÛŒØ¯.</p><a className="button about-button" href="https://www.irimc.org/" target="_blank" rel="noreferrer">Ø¨ÛŒØ´ØªØ± Ø¨Ø¯Ø§Ù†ÛŒØ¯ <ChevronLeft size={16} /></a></div>
     <div className="about-image">
-      <img src={asset(asset('/images/building.webp'))} width="600" height="215" alt="Ø³Ø§Ø®ØªÙ…Ø§Ù† Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ Ø§ÛŒÙ„Ø§Ù…" loading="lazy" />
+      <img src={asset(asset(asset('/images/building.webp')))} width="600" height="215" alt="Ø³Ø§Ø®ØªÙ…Ø§Ù† Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ Ø§ÛŒÙ„Ø§Ù…" loading="lazy" />
       <button className="slider-prev" type="button" aria-label="ØªØµÙˆÛŒØ± Ù‚Ø¨Ù„ÛŒ"><ChevronRight size={21} /></button>
       <button className="slider-play" type="button" aria-label="Ù¾Ø®Ø´ ØªØµØ§ÙˆÛŒØ±"><Play size={21} fill="currentColor" /></button>
     </div>
@@ -399,7 +399,7 @@ function App() {
     <AnimatePresence>
       {siteLoading && <motion.div className="site-loading" role="status" aria-live="polite" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .85, ease: 'easeInOut' }}>
         <motion.div className="site-loading-card" initial={{ opacity: 0, y: 16, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: .98 }} transition={{ duration: .65, ease: 'easeInOut' }}>
-          <img src={asset(asset('/images/IRIMC_logo.png'))} width="112" height="112" alt="Ù„ÙˆÚ¯ÙˆÛŒ Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ" />
+          <img src={asset(asset(asset('/images/IRIMC_logo.png')))} width="112" height="112" alt="Ù„ÙˆÚ¯ÙˆÛŒ Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ" />
           <h1>Ø³Ø§Ø²Ù…Ø§Ù† Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ Ø§Ø³ØªØ§Ù† Ø§ÛŒÙ„Ø§Ù…</h1>
           <div className="site-loading-bar" aria-hidden="true"><span /></div>
         </motion.div>
@@ -410,4 +410,5 @@ function App() {
 }
 
 export default App;
+
 

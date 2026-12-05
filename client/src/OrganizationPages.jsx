@@ -40,12 +40,12 @@ function normalizeDigits(value) {
 }
 
 const tariffSources = [
-  { title: 'ØªØ¹Ø±ÙÙ‡ Ø®Ø¯Ù…Ø§Øª Ø¯Ù†Ø¯Ø§Ù†â€ŒÙ¾Ø²Ø´Ú©ÛŒ Û±Û´Û°Ûµ Â· ØµÙØ­Ù‡ Û±', image: asset('/images/tariff-dentistry-1.jpg'), detail: 'Ø®Ø¯Ù…Ø§Øª Ø¨Ø§ Ú©Ø¯Ù‡Ø§ÛŒ D1120 ØªØ§ D1516Ø› ØªØ¹Ø±ÙÙ‡ Ø¯Ù†Ø¯Ø§Ù†â€ŒÙ¾Ø²Ø´Ú©Ø§Ù† Ø¹Ù…ÙˆÙ…ÛŒ Ùˆ Ù…ØªØ®ØµØµØŒ Ø¨Ø§ ØªÙÚ©ÛŒÚ© Ø¨Ø®Ø´ Ø¯ÙˆÙ„ØªÛŒØŒ Ø®ØµÙˆØµÛŒØŒ Ø¹Ù…ÙˆÙ…ÛŒ ØºÛŒØ±Ø¯ÙˆÙ„ØªÛŒ Ùˆ Ø®ÛŒØ±ÛŒÙ‡.' },
-  { title: 'ØªØ¹Ø±ÙÙ‡ Ø®Ø¯Ù…Ø§Øª Ø¯Ù†Ø¯Ø§Ù†â€ŒÙ¾Ø²Ø´Ú©ÛŒ Û±Û´Û°Ûµ Â· ØµÙØ­Ù‡ Û²', image: asset('/images/tariff-dentistry-2.jpg'), detail: 'Ø§Ø¯Ø§Ù…Ù‡ Ø¬Ø¯ÙˆÙ„ Ø®Ø¯Ù…Ø§Øª Ø§Ø² Ú©Ø¯ D1517 ØªØ§ D2161 Ùˆ ØªÙÚ©ÛŒÚ© ØªØ¹Ø±ÙÙ‡ Ø¨Ø± Ø§Ø³Ø§Ø³ Ú¯Ø±ÙˆÙ‡ Ø§Ø±Ø§Ø¦Ù‡â€ŒØ¯Ù‡Ù†Ø¯Ù‡ Ùˆ Ù†ÙˆØ¹ Ù…Ø±Ú©Ø².' },
-  { title: 'Ø³Ù‚Ù ØªØ¹Ø±ÙÙ‡ Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Â· ØµÙØ­Ù‡ Û±', image: asset('/images/tariff-nursing-ceiling-3.jpg'), detail: 'Ø®Ø¯Ù…Ø§Øª Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Ø¯Ø± Ø¨Ø®Ø´ Ø®ØµÙˆØµÛŒØ› Ø¬Ø¯ÙˆÙ„ Ú©Ø¯Ù‡Ø§ÛŒ Ø®Ø¯Ù…ØªØŒ Ø´Ø±Ø­ Ùˆ Ù…Ø¨Ù„Øº Ø¨Ù‡ Ø±ÛŒØ§Ù„.' },
-  { title: 'Ø³Ù‚Ù ØªØ¹Ø±ÙÙ‡ Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Â· ØµÙØ­Ù‡ Û²', image: asset('/images/tariff-nursing-ceiling-4.jpg'), detail: 'Ø§Ø¯Ø§Ù…Ù‡ Ø®Ø¯Ù…Ø§Øª Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„Ø› Ú©Ø¯Ù‡Ø§ÛŒ Ø®Ø¯Ù…ØªØŒ Ø´Ø±Ø§ÛŒØ· Ø§Ù†Ø¬Ø§Ù… Ùˆ Ù…Ø¨Ù„Øº Ø¨Ù‡ Ø±ÛŒØ§Ù„.' },
-  { title: 'Ø³Ù‚Ù ØªØ¹Ø±ÙÙ‡ Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Â· Ø§Ø¯Ø§Ù…Ù‡ Ø¬Ø¯ÙˆÙ„ Ø®Ø¯Ù…Ø§Øª', image: asset('/images/tariff-nursing-ceiling-2.jpg'), detail: 'Ø§Ø¯Ø§Ù…Ù‡ Ø±Ø¯ÛŒÙâ€ŒÙ‡Ø§ÛŒ Ø®Ø¯Ù…Ø§Øª Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Ø¨Ø§ Ú©Ø¯ØŒ Ø´Ø±Ø­ Ùˆ Ù…Ø¨Ù„Øº Ù…ØµÙˆØ¨.' },
-  { title: 'Ø³Ù‚Ù ØªØ¹Ø±ÙÙ‡ Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Â· Ø³Ù‚Ù Ø§Ø³ØªØ§Ù†ÛŒ Ùˆ ØªÙˆØ¶ÛŒØ­Ø§Øª', image: asset('/images/tariff-nursing-ceiling-1.jpg'), detail: 'Ø±Ø¯ÛŒÙâ€ŒÙ‡Ø§ÛŒ Ù¾Ø§ÛŒØ§Ù†ÛŒ Ø¬Ø¯ÙˆÙ„ØŒ Ø³Ù‚Ù Ø§Ø³ØªØ§Ù†ÛŒ Ùˆ ØªÙˆØ¶ÛŒØ­Ø§Øª Ø§Ø¬Ø±Ø§ÛŒÛŒ Ø³Ù†Ø¯ Ø§Ø±Ø³Ø§Ù„ÛŒ.' },
+  { title: 'ØªØ¹Ø±ÙÙ‡ Ø®Ø¯Ù…Ø§Øª Ø¯Ù†Ø¯Ø§Ù†â€ŒÙ¾Ø²Ø´Ú©ÛŒ Û±Û´Û°Ûµ Â· ØµÙØ­Ù‡ Û±', image: asset(asset('/images/tariff-dentistry-1.jpg')), detail: 'Ø®Ø¯Ù…Ø§Øª Ø¨Ø§ Ú©Ø¯Ù‡Ø§ÛŒ D1120 ØªØ§ D1516Ø› ØªØ¹Ø±ÙÙ‡ Ø¯Ù†Ø¯Ø§Ù†â€ŒÙ¾Ø²Ø´Ú©Ø§Ù† Ø¹Ù…ÙˆÙ…ÛŒ Ùˆ Ù…ØªØ®ØµØµØŒ Ø¨Ø§ ØªÙÚ©ÛŒÚ© Ø¨Ø®Ø´ Ø¯ÙˆÙ„ØªÛŒØŒ Ø®ØµÙˆØµÛŒØŒ Ø¹Ù…ÙˆÙ…ÛŒ ØºÛŒØ±Ø¯ÙˆÙ„ØªÛŒ Ùˆ Ø®ÛŒØ±ÛŒÙ‡.' },
+  { title: 'ØªØ¹Ø±ÙÙ‡ Ø®Ø¯Ù…Ø§Øª Ø¯Ù†Ø¯Ø§Ù†â€ŒÙ¾Ø²Ø´Ú©ÛŒ Û±Û´Û°Ûµ Â· ØµÙØ­Ù‡ Û²', image: asset(asset('/images/tariff-dentistry-2.jpg')), detail: 'Ø§Ø¯Ø§Ù…Ù‡ Ø¬Ø¯ÙˆÙ„ Ø®Ø¯Ù…Ø§Øª Ø§Ø² Ú©Ø¯ D1517 ØªØ§ D2161 Ùˆ ØªÙÚ©ÛŒÚ© ØªØ¹Ø±ÙÙ‡ Ø¨Ø± Ø§Ø³Ø§Ø³ Ú¯Ø±ÙˆÙ‡ Ø§Ø±Ø§Ø¦Ù‡â€ŒØ¯Ù‡Ù†Ø¯Ù‡ Ùˆ Ù†ÙˆØ¹ Ù…Ø±Ú©Ø².' },
+  { title: 'Ø³Ù‚Ù ØªØ¹Ø±ÙÙ‡ Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Â· ØµÙØ­Ù‡ Û±', image: asset(asset('/images/tariff-nursing-ceiling-3.jpg')), detail: 'Ø®Ø¯Ù…Ø§Øª Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Ø¯Ø± Ø¨Ø®Ø´ Ø®ØµÙˆØµÛŒØ› Ø¬Ø¯ÙˆÙ„ Ú©Ø¯Ù‡Ø§ÛŒ Ø®Ø¯Ù…ØªØŒ Ø´Ø±Ø­ Ùˆ Ù…Ø¨Ù„Øº Ø¨Ù‡ Ø±ÛŒØ§Ù„.' },
+  { title: 'Ø³Ù‚Ù ØªØ¹Ø±ÙÙ‡ Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Â· ØµÙØ­Ù‡ Û²', image: asset(asset('/images/tariff-nursing-ceiling-4.jpg')), detail: 'Ø§Ø¯Ø§Ù…Ù‡ Ø®Ø¯Ù…Ø§Øª Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„Ø› Ú©Ø¯Ù‡Ø§ÛŒ Ø®Ø¯Ù…ØªØŒ Ø´Ø±Ø§ÛŒØ· Ø§Ù†Ø¬Ø§Ù… Ùˆ Ù…Ø¨Ù„Øº Ø¨Ù‡ Ø±ÛŒØ§Ù„.' },
+  { title: 'Ø³Ù‚Ù ØªØ¹Ø±ÙÙ‡ Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Â· Ø§Ø¯Ø§Ù…Ù‡ Ø¬Ø¯ÙˆÙ„ Ø®Ø¯Ù…Ø§Øª', image: asset(asset('/images/tariff-nursing-ceiling-2.jpg')), detail: 'Ø§Ø¯Ø§Ù…Ù‡ Ø±Ø¯ÛŒÙâ€ŒÙ‡Ø§ÛŒ Ø®Ø¯Ù…Ø§Øª Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Ø¨Ø§ Ú©Ø¯ØŒ Ø´Ø±Ø­ Ùˆ Ù…Ø¨Ù„Øº Ù…ØµÙˆØ¨.' },
+  { title: 'Ø³Ù‚Ù ØªØ¹Ø±ÙÙ‡ Ù¾Ø±Ø³ØªØ§Ø±ÛŒ Ø¯Ø± Ù…Ù†Ø²Ù„ Â· Ø³Ù‚Ù Ø§Ø³ØªØ§Ù†ÛŒ Ùˆ ØªÙˆØ¶ÛŒØ­Ø§Øª', image: asset(asset('/images/tariff-nursing-ceiling-1.jpg')), detail: 'Ø±Ø¯ÛŒÙâ€ŒÙ‡Ø§ÛŒ Ù¾Ø§ÛŒØ§Ù†ÛŒ Ø¬Ø¯ÙˆÙ„ØŒ Ø³Ù‚Ù Ø§Ø³ØªØ§Ù†ÛŒ Ùˆ ØªÙˆØ¶ÛŒØ­Ø§Øª Ø§Ø¬Ø±Ø§ÛŒÛŒ Ø³Ù†Ø¯ Ø§Ø±Ø³Ø§Ù„ÛŒ.' },
 ];
 
 function PageShell({ eyebrow, title, text, children }) {
@@ -70,7 +70,7 @@ function BoardPage() {
   return <PageShell eyebrow="Ø§Ø±Ú©Ø§Ù† Ø³Ø§Ø²Ù…Ø§Ù†" title="Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡ Ù†Ø¸Ø§Ù… Ù¾Ø²Ø´Ú©ÛŒ Ø§ÛŒÙ„Ø§Ù…" text="Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø§Ø¹Ø¶Ø§ Ù¾Ø³ Ø§Ø² Ø¯Ø±ÛŒØ§ÙØª ÙÙ‡Ø±Ø³Øª Ø±Ø³Ù…ÛŒ Ø³Ø§Ø²Ù…Ø§Ù† ØªÚ©Ù…ÛŒÙ„ Ø®ÙˆØ§Ù‡Ø¯ Ø´Ø¯.">
     <div className="people-grid">
       {boardMembers.map((member, index) => <motion.article className="person-card glass-card" key={member.slug} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .04 }}>
-        <img src={asset(asset('/images/placeholder-person.jpg'))} alt="Ø¬Ø§ÛŒ Ø¹Ú©Ø³ Ø¹Ø¶Ùˆ Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡" />
+        <img src={asset(asset(asset('/images/placeholder-person.jpg')))} alt="Ø¬Ø§ÛŒ Ø¹Ú©Ø³ Ø¹Ø¶Ùˆ Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡" />
         <div className="person-copy"><span className="person-role">{member.role}</span><h2>{member.name}</h2><p><GraduationCap size={15} />{member.education}</p><a className="button person-button" href={`#/board/${member.slug}`}>Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ø³ÙˆØ§Ø¨Ù‚ <ArrowLeft size={15} /></a></div>
       </motion.article>)}
     </div>
@@ -83,7 +83,7 @@ function BoardProfile({ slug }) {
   if (!member) return <NotFound />;
   return <PageShell eyebrow="Ø³ÙˆØ§Ø¨Ù‚ Ùˆ Ø§Ø·Ù„Ø§Ø¹Ø§Øª" title={member.name} text="ØµÙØ­Ù‡ Ø§Ø®ØªØµØ§ØµÛŒ Ø¹Ø¶Ùˆ Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡">
     <article className="profile-panel glass-card">
-      <img src={asset(asset('/images/placeholder-person.jpg'))} alt="Ø¬Ø§ÛŒ Ø¹Ú©Ø³ Ø¹Ø¶Ùˆ Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡" />
+      <img src={asset(asset(asset('/images/placeholder-person.jpg')))} alt="Ø¬Ø§ÛŒ Ø¹Ú©Ø³ Ø¹Ø¶Ùˆ Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡" />
       <div><span className="person-role">{member.role}</span><h2>{member.name}</h2><p><GraduationCap size={16} />{member.education}</p><p><BriefcaseBusiness size={16} />Ø³ÙˆØ§Ø¨Ù‚ Ø­Ø±ÙÙ‡â€ŒØ§ÛŒ Ù¾Ø³ Ø§Ø² ØªØ£ÛŒÛŒØ¯ Ø³Ø§Ø²Ù…Ø§Ù† Ø¯Ø±Ø¬ Ù…ÛŒâ€ŒØ´ÙˆØ¯.</p><p><BadgeCheck size={16} />Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø¹Ø¶ÙˆÛŒØª Ùˆ Ù…Ø³Ø¦ÙˆÙ„ÛŒØªâ€ŒÙ‡Ø§ Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø± ØªÚ©Ù…ÛŒÙ„</p><a className="button person-button" href="#/board"><ArrowLeft size={15} /> Ø¨Ø§Ø²Ú¯Ø´Øª Ø¨Ù‡ Ù‡ÛŒØ¦Øªâ€ŒÙ…Ø¯ÛŒØ±Ù‡</a></div>
     </article>
   </PageShell>;
@@ -93,7 +93,7 @@ function DeputiesPage() {
   return <PageShell eyebrow="Ø³Ø§Ø®ØªØ§Ø± Ø§Ø¬Ø±Ø§ÛŒÛŒ" title="Ù…Ø¹Ø§ÙˆÙ†Øªâ€ŒÙ‡Ø§ÛŒ Ø³Ø§Ø²Ù…Ø§Ù†" text="Ù†Ù…ÙˆÙ†Ù‡ Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ø­ÙˆØ²Ù‡â€ŒÙ‡Ø§Ø³ØªØ› Ø¹Ù†Ø§ÙˆÛŒÙ† Ù†Ù‡Ø§ÛŒÛŒØŒ Ù…Ø³Ø¦ÙˆÙ„Ø§Ù† Ùˆ Ù…Ø³ÛŒØ± Ø§Ø±ØªØ¨Ø§Ø·ÛŒ Ù¾Ø³ Ø§Ø² ØªØ£ÛŒÛŒØ¯ Ø³Ø§Ø²Ù…Ø§Ù† Ø¬Ø§ÛŒÚ¯Ø²ÛŒÙ† Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.">
     <div className="deputy-grid">
       {deputies.map((deputy, index) => <motion.a className="deputy-card glass-card" href={`#/deputies/${deputy.slug}`} key={deputy.slug} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .05 }}>
-        <img src={asset(asset('/images/placeholder-person.jpg'))} alt="Ø¬Ø§ÛŒ Ø¹Ú©Ø³ Ù…Ø¹Ø§ÙˆÙ†" />
+        <img src={asset(asset(asset('/images/placeholder-person.jpg')))} alt="Ø¬Ø§ÛŒ Ø¹Ú©Ø³ Ù…Ø¹Ø§ÙˆÙ†" />
         <span className="person-role">Ù…Ø¹Ø§ÙˆÙ†Øª Ø³Ø§Ø²Ù…Ø§Ù†</span><h2>{deputy.title}</h2><p><UserRound size={15} />{deputy.lead}</p><span className="text-link">Ø´Ø±Ø­ ÙˆØ¸Ø§ÛŒÙ <ArrowLeft size={15} /></span>
       </motion.a>)}
     </div>
@@ -106,7 +106,7 @@ function DeputyProfile({ slug }) {
   if (!deputy) return <NotFound />;
   return <PageShell eyebrow="Ø´Ø±Ø­ ÙˆØ¸Ø§ÛŒÙ Ùˆ Ø§Ø±ØªØ¨Ø§Ø·" title={deputy.title} text={deputy.lead}>
     <article className="profile-panel glass-card">
-      <img src={asset(asset('/images/placeholder-person.jpg'))} alt="Ø¬Ø§ÛŒ Ø¹Ú©Ø³ Ù…Ø¹Ø§ÙˆÙ†" />
+      <img src={asset(asset(asset('/images/placeholder-person.jpg')))} alt="Ø¬Ø§ÛŒ Ø¹Ú©Ø³ Ù…Ø¹Ø§ÙˆÙ†" />
       <div><span className="person-role">Ù…Ø³Ø¦ÙˆÙ„ÛŒØªâ€ŒÙ‡Ø§</span><h2>{deputy.title}</h2><p>{deputy.duties}</p><p><Phone size={16} />Ø´Ù…Ø§Ø±Ù‡ ØªÙ…Ø§Ø³ Ù…Ø³ØªÙ‚ÛŒÙ… Ù¾Ø³ Ø§Ø² ØªØ£ÛŒÛŒØ¯ Ø³Ø§Ø²Ù…Ø§Ù† Ø¯Ø±Ø¬ Ù…ÛŒâ€ŒØ´ÙˆØ¯.</p><a className="button person-button" href="#contact">Ø±Ø§Ù‡Ù†Ù…Ø§ÛŒÛŒ Ùˆ Ù…Ø´Ø§ÙˆØ±Ù‡ <ArrowLeft size={15} /></a><a className="plain-back" href="#/deputies">ÙÙ‡Ø±Ø³Øª Ù…Ø¹Ø§ÙˆÙ†Øªâ€ŒÙ‡Ø§</a></div>
     </article>
   </PageShell>;
@@ -225,4 +225,5 @@ export default function OrganizationPage({ path }) {
   if (root === 'doctor-register') return <DoctorRegistrationPage />;
   return <NotFound />;
 }
+
 
