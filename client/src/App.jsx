@@ -2,48 +2,37 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import OrganizationPage from './OrganizationPages.jsx';
+import AdminPage from './AdminPages.jsx';
 import {
   ArrowDown, ArrowLeft, ArrowUpLeft, Award, BookOpen, CalendarDays, Check,
   ChevronDown, ChevronLeft, Clock3, FileCheck2, FileText, HeartHandshake,
-  Hospital, Menu, MessageCircle, Search, ShieldCheck, Stethoscope, Users, X,
+  Hospital, Menu, MessageCircle, Phone, Search, ShieldCheck, Stethoscope, Users, X,
   Bell, Building2, Grid2X2, Headphones, Megaphone,
-  Scale, ClipboardCheck, Play, ChevronRight, UserRound,
+  Scale, ClipboardCheck, ChevronRight, UserRound,
 } from 'lucide-react';
 
 const services = [
-  { icon: FileCheck2, title: 'صدور و تمدید پروانه', text: 'راهنمای مراحل، مدارک و پیگیری درخواست‌های پروانه فعالیت.', color: 'mint' },
-  { icon: Award, title: 'گواهی حسن انجام کار', text: 'درخواست و پیگیری گواهی‌های حرفه‌ای و استعلام‌های موردنیاز.', color: 'lavender' },
-  { icon: BookOpen, title: 'آموزش مداوم', text: 'دوره‌ها، کارگاه‌ها و برنامه‌های بازآموزی جامعه پزشکی ایلام.', color: 'peach' },
-  { icon: HeartHandshake, title: 'حمایت و رفاه اعضا', text: 'آشنایی با تسهیلات، خدمات حمایتی و برنامه‌های رفاهی اعضا.', color: 'blue' },
-  { icon: MessageCircle, title: 'رسیدگی به شکایات', text: 'راهنمای ثبت درخواست و آشنایی با مسیر رسیدگی و پیگیری.', color: 'rose' },
-  { icon: FileText, title: 'قوانین و تعرفه‌ها', text: 'دسترسی ساده به آیین‌نامه‌ها، ضوابط و اطلاعیه‌های رسمی.', color: 'sand' },
+  { icon: FileCheck2, title: 'صدور و تمدید پروانه', text: 'راهنمای مراحل، مدارک و پیگیری درخواست‌های پروانه فعالیت.', color: 'mint', href: 'https://desktop.irimc.org/', external: true },
+  { icon: Award, title: 'گواهی حسن انجام کار', text: 'درخواست و پیگیری گواهی‌های حرفه‌ای و استعلام‌های موردنیاز.', color: 'lavender', href: 'https://desktop.irimc.org/', external: true },
+  { icon: BookOpen, title: 'آموزش مداوم', text: 'دوره‌ها، کارگاه‌ها و برنامه‌های بازآموزی جامعه پزشکی ایلام.', color: 'peach', href: 'https://learn.irimc.org/', external: true },
+  { icon: HeartHandshake, title: 'حمایت و رفاه اعضا', text: 'آشنایی با تسهیلات، خدمات حمایتی و برنامه‌های رفاهی اعضا.', color: 'blue', href: 'https://desktop.irimc.org/', external: true },
+  { icon: MessageCircle, title: 'رسیدگی به شکایات', text: 'راهنمای ثبت درخواست و آشنایی با مسیر رسیدگی و پیگیری.', color: 'rose', href: '#/complaints' },
+  { icon: FileText, title: 'قوانین و تعرفه‌ها', text: 'دسترسی ساده به آیین‌نامه‌ها، ضوابط و اطلاعیه‌های رسمی.', color: 'sand', href: '#/tariffs' },
 ];
 
-const newsDate = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Asia/Tehran',
-}).format(new Date());
-
-const news = [
-  { category: 'خبر سازمان', date: newsDate, title: 'در اینجا اخبار مهم سازمان قرار خواهد گرفت', image: asset('/images/placeholder-news.jpg') },
-  { category: 'خبر سازمان', date: newsDate, title: 'در اینجا اخبار مهم سازمان قرار خواهد گرفت', image: asset('/images/placeholder-news.jpg') },
-  { category: 'خبر سازمان', date: newsDate, title: 'در اینجا اخبار مهم سازمان قرار خواهد گرفت', image: asset('/images/placeholder-news.jpg') },
+const heroShortcuts = [
+  { icon: UserRound, title: 'ثبت‌نام پزشک', text: 'ارسال درخواست ثبت‌نام', href: '#/doctor-register' },
+  { icon: Megaphone, title: 'تبلیغات پزشکی', text: 'ثبت یا پیگیری درخواست', href: '#/advertising' },
+  { icon: MessageCircle, title: 'ثبت و پیگیری شکایت', text: 'پیگیری سازمانی', href: '#/complaints' },
+  { icon: BookOpen, title: 'آموزش مداوم', text: 'سامانه رسمی آموزش', href: 'https://learn.irimc.org/', external: true },
 ];
 
 const showcaseSlides = [
-  { image: asset('/images/placeholder-banner.jpg'), alt: 'جای تصویر بنر سازمان', eyebrow: 'دسترسی آسان و شفاف', title: 'خدمات حرفه‌ای برای جامعه پزشکی', text: 'راهنمای خدمات، مسیر پیگیری و اطلاعات موردنیاز اعضای سازمان در یک نگاه.', action: 'مشاهده خدمات', href: '#services' },
-  { image: asset('/images/placeholder-banner.jpg'), alt: 'جای تصویر بنر سازمان', eyebrow: 'ارکان سازمان', title: 'آشنایی با هیئت‌مدیره', text: 'اطلاعات و سوابق اعضا در صفحه اختصاصی هر عضو، پس از تأیید سازمان.', action: 'مشاهده هیئت‌مدیره', href: '#/board' },
-  { image: asset('/images/placeholder-banner.jpg'), alt: 'جای تصویر بنر سازمان', eyebrow: 'ابلاغیه‌های ۱۴۰۵', title: 'تعرفه‌های خدمات پزشکی', text: 'جدول تعرفه و تصویر اسناد ارسالی را در قالبی خوانا و قابل بررسی ببینید.', action: 'مشاهده تعرفه‌ها', href: '#/tariffs' },
-  { image: asset('/images/placeholder-banner.jpg'), alt: 'جای تصویر بنر سازمان', eyebrow: 'ساختار سازمان', title: 'معاونت‌ها و شرح وظایف', text: 'معرفی معاونت‌های سازمان، حوزه مسئولیت و مسیر ارتباط برای دریافت راهنمایی.', action: 'معرفی معاونت‌ها', href: '#/deputies' },
-  { image: asset('/images/placeholder-banner.jpg'), alt: 'جای تصویر بنر سازمان', eyebrow: 'همراه جامعه پزشکی', title: 'ثبت‌نام پزشکان', text: 'پروفایل حرفه‌ای خود را ثبت کنید؛ نمایش عمومی پس از بررسی مدارک انجام می‌شود.', action: 'ثبت‌نام پزشک', href: '#/doctor-register' },
-];
-
-const events = [
-  { day: '۰۶', month: 'آذر', title: 'کارگاه اصول ارتباط حرفه‌ای با بیمار', kind: 'کارگاه آموزشی', time: 'پنجشنبه، ساعت ۹:۰۰' },
-  { day: '۱۲', month: 'آذر', title: 'نشست بررسی چالش‌های جامعه پزشکی استان', kind: 'نشست تخصصی', time: 'چهارشنبه، ساعت ۱۷:۰۰' },
-  { day: '۲۰', month: 'آذر', title: 'دوره بازآموزی مدیریت مطب و مسئولیت حرفه‌ای', kind: 'دوره بازآموزی', time: 'پنجشنبه، ساعت ۸:۳۰' },
+  { icon: Stethoscope, eyebrow: 'دسترسی آسان و شفاف', title: 'خدمات حرفه‌ای برای جامعه پزشکی', text: 'راهنمای خدمات، مسیر پیگیری و اطلاعات موردنیاز اعضای سازمان در یک نگاه.', action: 'مشاهده خدمات', href: '#services' },
+  { icon: Users, eyebrow: 'ارکان سازمان', title: 'آشنایی با هیئت‌مدیره', text: 'فهرست و سوابق اعضا پس از دریافت و تأیید اطلاعات رسمی منتشر می‌شود.', action: 'مشاهده هیئت‌مدیره', href: '#/board' },
+  { icon: FileText, eyebrow: 'ابلاغیه‌ها', title: 'تعرفه‌های خدمات پزشکی', text: 'جدول تعرفه‌ها و اسناد رسمی را در صفحهٔ تعرفه‌ها ببینید.', action: 'مشاهده تعرفه‌ها', href: '#/tariffs' },
+  { icon: Building2, eyebrow: 'ساختار سازمان', title: 'واحدها و شرح وظایف', text: 'اطلاعات واحدها و مسئولان پس از تأیید سازمان منتشر می‌شود.', action: 'مشاهده واحدها', href: '#/deputies' },
+  { icon: UserRound, eyebrow: 'همراه جامعه پزشکی', title: 'ثبت‌نام پزشکان', text: 'درخواست ثبت پروفایل حرفه‌ای برای بررسی مدارک ارسال کنید.', action: 'ثبت‌نام پزشک', href: '#/doctor-register' },
 ];
 
 const specialties = ['همه تخصص‌ها', 'پزشک عمومی', 'دندان‌پزشکی', 'داروسازی', 'مامایی', 'آزمایشگاه'];
@@ -63,11 +52,16 @@ function Logo() {
   </a>;
 }
 
+function displayPublicSetting(settings, status, key) {
+  if (status === 'loading') return 'در حال دریافت اطلاعات رسمی…';
+  if (status === 'unavailable') return 'اطلاعات رسمی موقتاً در دسترس نیست';
+  const value = settings[key];
+  return typeof value === 'string' && value.trim() ? value : 'هنوز اعلام نشده است';
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('صفحه اصلی');
-  const [redirecting, setRedirecting] = useState(false);
-  const [redirectExit, setRedirectExit] = useState(false);
   const links = [
     ['صفحه اصلی', '#home'],
     ['خدمات سازمان', '#services'],
@@ -75,17 +69,8 @@ function Header() {
     ['هیئت‌مدیره', '#/board'],
     ['معاونت‌ها', '#/deputies'],
     ['تعرفه‌ها', '#/tariffs'],
+    ['شکایات مردمی', '#/complaints'],
   ];
-  useEffect(() => {
-    if (!redirecting) return undefined;
-    const exitTimer = window.setTimeout(() => setRedirectExit(true), 4000);
-    const redirectTimer = window.setTimeout(() => window.location.assign('https://www.irimc.org/'), 4450);
-    return () => {
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(redirectTimer);
-    };
-  }, [redirecting]);
-
   return <header className="header">
     <div className="container header-inner">
       <Logo />
@@ -97,26 +82,15 @@ function Header() {
       </nav>
       <div className="header-actions">
         <a className="header-search" href="#doctors" aria-label="جست‌وجو"><Search size={18} /><span>جستجو</span></a>
-        <button className="header-login" type="button" onClick={() => setRedirecting(true)} disabled={redirecting}><UserRound size={17} /><span className="login-label-wide">ورود کاربران</span><span className="login-label-compact">ورود</span></button>
+        <a className="header-login" href="https://desktop.irimc.org/" target="_blank" rel="noreferrer"><UserRound size={17} /><span className="login-label-wide">ورود به پرتال اعضا</span><span className="login-label-compact">ورود</span></a>
         <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="primary-navigation" aria-label={menuOpen ? 'بستن منو' : 'باز کردن منو'}>{menuOpen ? <X /> : <Menu />}</button>
       </div>
     </div>
-    {redirecting && <motion.div className="redirect-overlay" initial={{ opacity: 0 }} animate={{ opacity: redirectExit ? 0 : 1 }} transition={{ duration: .42, ease: 'easeInOut' }} role="status" aria-live="polite">
-      <motion.div className="redirect-card" initial={{ opacity: 0, y: 22, scale: .96 }} animate={{ opacity: redirectExit ? 0 : 1, y: redirectExit ? -12 : 0, scale: redirectExit ? .97 : 1 }} transition={{ duration: .42, ease: 'easeOut' }}>
-        <img src={asset('/images/IRIMC_logo.png')} width="104" height="104" alt="لوگوی سازمان نظام پزشکی" />
-        <span className="redirect-orbit" aria-hidden="true" />
-        <h2>در حال انتقال</h2>
-        <p>به صفحه اصلی سازمان نظام پزشکی کل کشور ارجاع داده شدید ...</p>
-        <div className="redirect-progress"><span /></div>
-      </motion.div>
-    </motion.div>}
   </header>;
 }
 
 function Hero() {
   return <section className="hero" id="home">
-    <div className="hero-glow hero-glow-one" /><div className="hero-glow hero-glow-two" />
-    <div className="hero-wave hero-wave-top" aria-hidden="true" />
     <div className="container hero-grid">
       <motion.div className="hero-copy" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }}>
         <div className="eyebrow"><span className="eyebrow-line" /> به وب‌سایت رسمی <span className="eyebrow-line" /></div>
@@ -128,24 +102,24 @@ function Hero() {
           <a className="button button-secondary" href="#news"><Bell size={18} /> اطلاع از آخرین اخبار</a>
         </div>
       </motion.div>
-      <motion.div className="hero-visual" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .75, delay: .12 }}>
-        <picture className="castle-picture">
-          <source srcSet={asset('/images/hero-castle.svg')} type="image/svg+xml" />
-          <img src={asset('/images/hero-castle.svg')} width="760" height="540" alt="قلعه فلک‌الافلاک و کوه‌های ایلام" fetchpriority="high" />
-        </picture>
-        <div className="castle-calligraphy"><b>استان ایلام</b><strong>سرزمین مهر و محبت</strong><svg viewBox="0 0 230 24" aria-hidden="true"><path d="M8 14c50 12 118 12 212-7" /></svg></div>
-      </motion.div>
+      <aside className="hero-tools" aria-labelledby="hero-tools-title">
+        <div className="hero-tools-heading"><div><span>دسترسی سریع</span><h2 id="hero-tools-title">خدمات پرکاربرد</h2></div><Grid2X2 size={22} aria-hidden="true" /></div>
+        <div className="hero-tools-grid">{heroShortcuts.map(({ icon: Icon, title, text, href, external }) => <a className="hero-tool-card" href={href} key={title} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+          <span className="hero-tool-icon"><Icon size={20} /></span><span className="hero-tool-copy"><b>{title}</b><small>{text}</small></span><ArrowUpLeft size={16} className="hero-tool-arrow" />
+        </a>)}</div>
+        <p className="hero-tools-note"><ShieldCheck size={16} /> مجوز رسمی تبلیغات از مسیرهای رسمی پیگیری می‌شود.</p>
+      </aside>
     </div>
   </section>;
 }
 
 function QuickBar() {
   const items = [
-    { icon: Scale, title: 'قوانین و مقررات', text: 'مقررات و ضوابط مرتبط', link: 'مشاهده قوانین', href: '#services' },
+    { icon: Scale, title: 'تعرفه‌های رسمی', text: 'جدول‌ها و اسناد تعرفه', link: 'مشاهده تعرفه‌ها', href: '#/tariffs' },
     { icon: Megaphone, title: 'اخبار و اطلاعیه‌ها', text: 'بروزترین اخبار سازمان', link: 'مشاهده اخبار', href: '#news' },
     { icon: Users, title: 'اعضای سازمان', text: 'مشاهده اطلاعات اعضا', link: 'مشاهده لیست', href: '#doctors' },
     { icon: ClipboardCheck, title: 'خدمات الکترونیک', text: 'دسترسی آسان به خدمات', link: 'ورود به سامانه', href: 'https://desktop.irimc.org/', external: true },
-    { icon: Headphones, title: 'پشتیبانی و پاسخگویی', text: 'در سریع‌ترین زمان ممکن', link: 'پشتیبانی آنلاین', href: '#contact' },
+    { icon: Headphones, title: 'راهنمایی و تماس', text: 'ارسال درخواست به سازمان', link: 'ثبت درخواست', href: '#contact' },
   ];
   return <div className="container quickbar-wrap"><div className="quickbar">
     {items.map(({ icon: Icon, title, text, link, href, external }) => <motion.a href={href} key={title} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} className="quick-card" whileHover={{ y: -6 }}>
@@ -158,9 +132,9 @@ function PresidentMessage() {
   return <section className="president-message container" aria-labelledby="president-message-title">
     <div className="president-seal"><ShieldCheck size={30} /></div>
     <div className="president-copy">
-      <span className="president-kicker">پیام مهم</span>
-      <h2 id="president-message-title">پیام ریاست سازمان نظام پزشکی استان ایلام</h2>
-      <p>متن پیام مهم ریاست سازمان در این بخش منتشر خواهد شد.</p>
+      <span className="president-kicker">اطلاعیه</span>
+      <h2 id="president-message-title">پیام ریاست سازمان</h2>
+      <p>در حال حاضر پیام رسمی برای انتشار در این بخش ثبت نشده است.</p>
     </div>
     <span className="president-glow" aria-hidden="true" />
   </section>;
@@ -172,10 +146,11 @@ function OrganizationShowcase() {
   const slide = showcaseSlides[activeSlide];
   const changeSlide = (direction) => setActiveSlide((current) => (current + direction + showcaseSlides.length) % showcaseSlides.length);
   useEffect(() => {
-    if (paused) return undefined;
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const timer = window.setInterval(() => changeSlide(1), 7000);
     return () => window.clearInterval(timer);
   }, [paused]);
+  const SlideIcon = slide.icon;
 
   return <section className="showcase-section" aria-labelledby="showcase-title">
     <div className="container">
@@ -183,11 +158,11 @@ function OrganizationShowcase() {
         <div><span className="section-tag">با سازمان بیشتر آشنا شوید</span><h2 id="showcase-title">از ساختار تا خدمات سازمان</h2></div>
         <span className="showcase-counter">{String(activeSlide + 1).padStart(2, '0')} / {String(showcaseSlides.length).padStart(2, '0')}</span>
       </div>
-      <div className="showcase-banner" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
+      <div className="showcase-banner" role="region" aria-roledescription="اسلایدر" aria-label="معرفی خدمات و بخش‌های سازمان" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.article className="showcase-slide" key={slide.href} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -28 }} transition={{ duration: .42, ease: 'easeInOut' }}>
+          <motion.article className="showcase-slide" key={slide.href} aria-roledescription="اسلاید" aria-label={`${activeSlide + 1} از ${showcaseSlides.length}`} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -28 }} transition={{ duration: .42, ease: 'easeInOut' }}>
             <div className="showcase-content"><span className="showcase-eyebrow">{slide.eyebrow}</span><h3>{slide.title}</h3><p>{slide.text}</p><a className="button showcase-button" href={slide.href}>{slide.action}<ArrowLeft size={17} /></a></div>
-            <div className="showcase-image"><img src={slide.image} alt={slide.alt} /><span className="showcase-image-wash" /></div>
+            <div className={`showcase-image showcase-image-${activeSlide + 1}`} aria-hidden="true"><span className="showcase-image-mark"><SlideIcon size={64} strokeWidth={1.4} /></span><span className="showcase-image-label">{slide.eyebrow}</span></div>
           </motion.article>
         </AnimatePresence>
         <div className="showcase-controls" dir="ltr">
@@ -211,9 +186,14 @@ function Services() {
   return <section className="section services-section" id="services">
     <div className="container">
       <SectionHeading tag="خدمات سازمان" title={<>خدماتی برای <span className="text-accent">هر قدم</span> حرفه‌ای</>} description="راهکارهای سازمان برای همراهی با اعضا و ارتقای سلامت جامعه." link="راهنمای کامل خدمات" href="https://www.irimc.org/" />
-      <div className="services-grid">{services.map(({ icon: Icon, title, text, color }, index) => <motion.a href={index === 4 ? '#contact' : 'https://www.irimc.org/'} target={index === 4 ? undefined : '_blank'} rel={index === 4 ? undefined : 'noreferrer'} className="service-card" key={title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .18 }} transition={{ delay: index * .06, duration: .4 }}>
+      <div className="services-grid">{services.map(({ icon: Icon, title, text, color, href, external }, index) => <motion.a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} className="service-card" key={title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .18 }} transition={{ delay: index * .06, duration: .4 }}>
         <span className={`service-icon ${color}`}><Icon size={22} strokeWidth={1.8} /></span><span className="service-arrow"><ArrowUpLeft size={17} /></span><h3>{title}</h3><p>{text}</p><span className="service-more">اطلاعات بیشتر <ArrowLeft size={14} /></span>
       </motion.a>)}</div>
+      <div className="advertising-callout">
+        <span className="advertising-callout-icon" aria-hidden="true"><Megaphone size={27} /></span>
+        <div className="advertising-callout-copy"><span>تبلیغات پزشکی</span><h3>درخواست بررسی مجوز تبلیغات</h3><p>درخواست خود را برای بررسی داخلی ارسال کنید یا از مسیر رسمی سیتا پیگیری کنید. ثبت در این سایت به‌تنهایی مجوز صادر نمی‌کند.</p></div>
+        <div className="advertising-callout-actions"><a className="button button-primary" href="#/advertising">ثبت یا پیگیری درخواست <ArrowLeft size={16} /></a><a href="https://sita.irimc.org/" target="_blank" rel="noreferrer">سامانه رسمی سیتا <ArrowUpLeft size={15} /></a></div>
+      </div>
     </div>
   </section>;
 }
@@ -273,12 +253,34 @@ function TrustBand() {
 }
 
 function News() {
+  const [items, setItems] = useState([]);
+  const [loadState, setLoadState] = useState('loading');
+  useEffect(() => {
+    let active = true;
+    async function loadNews() {
+      try {
+        const response = await fetch('/api/content/news?limit=6');
+        if (!response.ok) throw new Error('دریافت اخبار امکان‌پذیر نشد.');
+        const data = await response.json();
+        if (!active) return;
+        setItems(Array.isArray(data.news) ? data.news : []);
+        setLoadState('ready');
+      } catch {
+        if (active) setLoadState('unavailable');
+      }
+    }
+    loadNews();
+    return () => { active = false; };
+  }, []);
   return <section className="section news-section" id="news">
-    <div className="container"><SectionHeading tag="از تازه‌های سازمان" title={<>اخبار مهم <span className="text-accent">سازمان</span></>} description="اطلاعیه‌ها و خبرهای رسمی جامعه پزشکی استان ایلام." link="آرشیو اخبار" href="https://www.irimc.org/" />
-      <div className="news-grid">{news.map((item, index) => <motion.a className={`news-card ${index === 0 ? 'news-featured' : ''}`} key={`${item.category}-${index}`} href="https://www.irimc.org/" target="_blank" rel="noreferrer" initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .07 }}>
-        <div className="news-image"><img src={item.image} alt="جای عکس خبر سازمان" loading="lazy" /><span className="news-category">{item.category}</span><span className="news-image-arrow"><ArrowUpLeft size={18} /></span></div>
-        <div className="news-copy"><span className="news-date"><CalendarDays size={14} />{item.date}</span><h3>{item.title}</h3><span className="news-read">ادامه مطلب <ArrowLeft size={14} /></span></div>
-      </motion.a>)}</div>
+    <div className="container"><SectionHeading tag="از تازه‌های سازمان" title={<>اخبار مهم <span className="text-accent">سازمان</span></>} description="اطلاعیه‌ها و خبرهای رسمی جامعه پزشکی استان ایلام." link="سامانه رسمی سازمان" href="https://www.irimc.org/" />
+      {loadState === 'loading' && <div className="content-empty" role="status">در حال دریافت خبرهای رسمی…</div>}
+      {loadState === 'unavailable' && <div className="content-empty" role="status"><Megaphone size={28} /><div><h3>اخبار موقتاً در دسترس نیست</h3><p>برای مشاهده اطلاعیه‌ها، سامانهٔ رسمی سازمان را بررسی کنید.</p></div><a className="text-link" href="https://www.irimc.org/" target="_blank" rel="noreferrer">سامانهٔ رسمی <ArrowUpLeft size={14} /></a></div>}
+      {loadState === 'ready' && items.length > 0 && <div className="news-grid">{items.map((item, index) => <motion.article className={`news-card ${index === 0 ? 'news-featured' : ''}`} key={item._id} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .07 }}>
+        <div className="news-image">{item.imageUrl ? <img src={item.imageUrl} alt={item.title} loading="lazy" /> : <span className="news-image-placeholder"><Megaphone size={38} /></span>}<span className="news-category">{item.category}</span></div>
+        <div className="news-copy"><span className="news-date"><CalendarDays size={14} />{item.publishedAt ? new Date(item.publishedAt).toLocaleDateString('fa-IR') : 'اطلاعات رسمی'}</span><h3>{item.title}</h3>{item.summary && <p>{item.summary}</p>}</div>
+      </motion.article>)}</div>}
+      {loadState === 'ready' && items.length === 0 && <div className="content-empty" role="status"><Megaphone size={28} /><div><h3>هنوز خبری منتشر نشده است</h3><p>پس از انتشار خبر رسمی، اطلاعیه‌ها در این بخش نمایش داده می‌شوند.</p></div><a className="text-link" href="https://www.irimc.org/" target="_blank" rel="noreferrer">سامانهٔ رسمی <ArrowUpLeft size={14} /></a></div>}
     </div>
   </section>;
 }
@@ -286,27 +288,27 @@ function News() {
 function Events() {
   return <section className="section events-section" id="events"><div className="container events-layout">
     <div className="events-intro"><span className="section-tag">یادگیری و همراهی</span><h2>با هم،<br /><span className="text-accent">به‌روز بمانیم</span></h2><p>برنامه‌های علمی و حرفه‌ای برای رشد و توانمندسازی جامعه پزشکی استان.</p><a className="button button-dark" href="https://learn.irimc.org/" target="_blank" rel="noreferrer">ورود به سامانه آموزش <ArrowUpLeft size={16} /></a><div className="events-ornament"><BookOpen size={42} strokeWidth={1.2} /><span>دانش، سرمایه سلامت</span></div></div>
-    <div className="events-list">{events.map((event) => <article className="event-card" key={event.title}><div className="event-date"><b>{event.day}</b><span>{event.month}</span></div><div className="event-info"><span className="event-kind">{event.kind}</span><h3>{event.title}</h3><small><Clock3 size={14} />{event.time}</small></div><a className="event-action" href="https://learn.irimc.org/" target="_blank" rel="noreferrer" aria-label={`رفتن به سامانه آموزش برای ${event.title}`}><ArrowUpLeft size={18} /></a></article>)}</div>
+    <div className="content-empty events-empty"><CalendarDays size={28} /><div><h3>رویداد رسمی برای نمایش موجود نیست</h3><p>اطلاعات رویدادها هنوز از منبع رسمی دریافت نشده است.</p></div></div>
   </div></section>;
 }
 
 function About() {
   return <section className="about-section" id="about"><div className="container about-grid">
     <div className="stats-card" aria-label="آمار سازمان">
-      <div className="stat-item"><HeartHandshake size={29} /><strong>+۹۰٪</strong><span>رضایت مردمی</span></div>
-      <div className="stat-item"><Building2 size={29} /><strong>+۱۲</strong><span>شعبه و نمایندگی</span></div>
-      <div className="stat-item"><Users size={29} /><strong>+۵۰۰۰</strong><span>عضو فعال</span></div>
+      <div className="stat-item"><HeartHandshake size={29} /><strong>حمایت</strong><span>از جامعه پزشکی</span></div>
+      <div className="stat-item"><Building2 size={29} /><strong>نظارت</strong><span>بر امور حرفه‌ای</span></div>
+      <div className="stat-item"><Users size={29} /><strong>خدمات</strong><span>برای اعضا و مردم</span></div>
     </div>
     <div className="about-copy"><h2><span />درباره سازمان نظام پزشکی ایلام</h2><p>سازمان نظام پزشکی استان ایلام به عنوان نهاد صنفی و نظارتی، با هدف ارتقاء سطح سلامت جامعه و حمایت از جامعه پزشکی، در راستای توسعه خدمات بهداشتی و درمانی در استان فعالیت می‌نماید.</p><a className="button about-button" href="https://www.irimc.org/" target="_blank" rel="noreferrer">بیشتر بدانید <ChevronLeft size={16} /></a></div>
-    <div className="about-image">
-      <img src={asset('/images/building.webp')} width="600" height="215" alt="ساختمان سازمان نظام پزشکی ایلام" loading="lazy" />
-      <button className="slider-prev" type="button" aria-label="تصویر قبلی"><ChevronRight size={21} /></button>
-      <button className="slider-play" type="button" aria-label="پخش تصاویر"><Play size={21} fill="currentColor" /></button>
+    <div className="about-visual">
+      <div className="about-visual-copy"><span>معرفی سازمان</span><h3>نظام پزشکی استان ایلام</h3><p>درگاه اطلاع‌رسانی و خدمات جامعه پزشکی</p></div>
+      <div className="about-visual-emblem"><img src={asset('/images/IRIMC_logo.png')} width="112" height="112" alt="" loading="lazy" /></div>
+      <span className="about-visual-caption">سازمان نظام پزشکی جمهوری اسلامی ایران</span>
     </div>
   </div></section>;
 }
 
-function Contact() {
+function Contact({ settings, settingsStatus }) {
   const [form, setForm] = useState({ name: '', phone: '', category: 'راهنمایی خدمات', message: '' });
   const [status, setStatus] = useState({ loading: false, text: '', error: false });
   async function submit(event) {
@@ -320,7 +322,7 @@ function Contact() {
     } catch (error) { setStatus({ loading: false, text: error.message || 'ارتباط با سامانه برقرار نشد. لطفاً بعداً دوباره تلاش کنید.', error: true }); }
   }
   return <section className="section contact-section" id="contact"><div className="container contact-grid">
-    <div className="contact-copy"><span className="section-tag">در ارتباط باشیم</span><h2>پرسشی دارید؟<br /><span className="text-accent">کنارتان هستیم</span></h2><p>برای راهنمایی درباره خدمات سازمان، پیام بگذارید. همکاران ما در اولین فرصت با شما تماس می‌گیرند.</p><div className="contact-details"><span><span className="contact-detail-icon"><Hospital size={17} /></span><span><b>نشانی</b><small>ایلام، اطلاعات نشانی در حال تکمیل</small></span></span><span><span className="contact-detail-icon"><Clock3 size={17} /></span><span><b>ساعات پاسخ‌گویی</b><small>شنبه تا چهارشنبه، ۸ تا ۱۴</small></span></span></div></div>
+    <div className="contact-copy"><span className="section-tag">در ارتباط باشیم</span><h2>پرسشی دارید؟<br /><span className="text-accent">کنارتان هستیم</span></h2><p>برای راهنمایی درباره خدمات سازمان، پیام بگذارید. همکاران ما در اولین فرصت با شما تماس می‌گیرند.</p><div className="contact-details"><span><span className="contact-detail-icon"><Hospital size={17} /></span><span><b>نشانی سازمان</b><small>{displayPublicSetting(settings, settingsStatus, 'officialAddress')}</small></span></span><span><span className="contact-detail-icon"><Phone size={17} /></span><span><b>شماره تماس</b><small>{displayPublicSetting(settings, settingsStatus, 'officialPhone')}</small></span></span><span><span className="contact-detail-icon"><Clock3 size={17} /></span><span><b>ساعات پاسخ‌گویی</b><small>{displayPublicSetting(settings, settingsStatus, 'workingHours')}</small></span></span></div></div>
     <form className="contact-form" onSubmit={submit}><div className="form-heading"><span className="form-heading-icon"><MessageCircle size={20} /></span><span><b>ارسال درخواست</b><small>فرم کوتاه زیر را تکمیل کنید</small></span></div>
       <div className="form-row"><label>نام و نام خانوادگی<input required minLength="2" maxLength="100" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="نام شما" /></label>      <label>شماره همراه<input required pattern="09[0-9]{9}" inputMode="numeric" value={form.phone} onChange={(e) => setForm({ ...form, phone: normalizeDigits(e.target.value) })} placeholder="۰۹۱۲۳۴۵۶۷۸۹" /></label></div>
       <label>موضوع درخواست<select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}><option>راهنمایی خدمات</option><option>آموزش و بازآموزی</option><option>امور اعضا</option><option>پیشنهاد و انتقاد</option><option>پیگیری شکایت</option></select></label>
@@ -332,26 +334,45 @@ function Contact() {
   </div></section>;
 }
 
-function Footer() {
+function Footer({ settings, settingsStatus }) {
   return <footer className="footer">
     <div className="container footer-main">
       <div className="footer-brand"><Logo /><p>همراه جامعه پزشکی ایلام<br />در مسیر سلامت، اخلاق و اعتماد.</p></div>
-      <div className="footer-links"><b>دسترسی سریع</b><a href="#services">خدمات اعضا</a><a href="#doctors">جست‌وجوی پزشک</a><a href="#/doctor-register">ثبت‌نام پزشکان</a><a href="#/board">هیئت‌مدیره</a></div>
+      <div className="footer-links"><b>دسترسی سریع</b><a href="#services">خدمات اعضا</a><a href="#doctors">جست‌وجوی پزشک</a><a href="#/doctor-register">ثبت‌نام پزشکان</a><a href="#/board">هیئت‌مدیره</a><a href="#/complaints">ثبت و پیگیری شکایت</a><a href="#/advertising">درخواست بررسی تبلیغات</a></div>
       <div className="footer-links"><b>ساختار سازمان</b><a href="#/deputies">معاونت‌ها و شرح وظایف</a><a href="#/tariffs">تعرفه‌های خدمات</a><a href="https://desktop.irimc.org/" target="_blank" rel="noreferrer">پرتال اعضای نظام پزشکی</a><a href="https://searchdoctor.irimc.org/" target="_blank" rel="noreferrer">جست‌وجوی کشوری پزشک</a></div>
-      <div className="footer-contact"><b>راه‌های ارتباطی</b><p>ایلام، نشانی سازمان</p><p>شماره تماس سازمان · در حال تکمیل</p><p>شنبه تا چهارشنبه · ۸ تا ۱۴</p><a href="#contact" className="footer-contact-link">ارسال پیام <ArrowLeft size={14} /></a></div>
+      <div className="footer-contact"><b>راه‌های ارتباطی</b><p>نشانی: {displayPublicSetting(settings, settingsStatus, 'officialAddress')}</p><p>تلفن: {displayPublicSetting(settings, settingsStatus, 'officialPhone')}</p><p>ساعات پاسخ‌گویی: {displayPublicSetting(settings, settingsStatus, 'workingHours')}</p><a href="#contact" className="footer-contact-link">ارسال پیام <ArrowLeft size={14} /></a></div>
     </div>
-    <div className="container footer-bottom"><span>© ۱۴۰۵ سازمان نظام پزشکی شهرستان ایلام. تمامی حقوق محفوظ است.</span><span>طراحی‌شده برای دسترسی آسان همه</span></div>
+    <div className="container footer-bottom"><span>© ۱۴۰۵ سازمان نظام پزشکی استان ایلام.</span><span>طراحی‌شده برای دسترسی آسان همه</span></div>
   </footer>;
 }
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
   const [siteLoading, setSiteLoading] = useState(true);
+  const [publicSettings, setPublicSettings] = useState({});
+  const [settingsStatus, setSettingsStatus] = useState('loading');
   const scrollProgressRef = useRef(null);
   const [route, setRoute] = useState(() => window.location.hash.startsWith('#/') ? window.location.hash.slice(2) : '');
   useEffect(() => {
     const timer = window.setTimeout(() => setSiteLoading(false), 2200);
     return () => window.clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    let active = true;
+    async function loadSettings() {
+      try {
+        const response = await fetch('/api/content/settings/public');
+        if (!response.ok) throw new Error('تنظیمات عمومی در دسترس نیست.');
+        const data = await response.json();
+        if (!active) return;
+        setPublicSettings(data.settings && typeof data.settings === 'object' ? data.settings : {});
+        setSettingsStatus('ready');
+      } catch {
+        if (active) setSettingsStatus('unavailable');
+      }
+    }
+    loadSettings();
+    return () => { active = false; };
   }, []);
   useEffect(() => {
     const handleScroll = () => {
@@ -397,7 +418,7 @@ function App() {
         </motion.div>
       </motion.div>}
     </AnimatePresence>
-    <Header />{route ? <OrganizationPage path={route} /> : <main><Hero /><OrganizationShowcase /><PresidentMessage /><QuickBar /><About /><Services /><Directory /><News /><Events /><Contact /></main>}<Footer /><a className="back-top" href="#home" aria-label="بازگشت به بالای صفحه"><ArrowDown size={20} /></a>
+    <Header />{route === 'admin' ? <AdminPage /> : route ? <OrganizationPage path={route} /> : <main><Hero /><OrganizationShowcase /><PresidentMessage /><QuickBar /><About /><Services /><Directory /><News /><Events /><Contact settings={publicSettings} settingsStatus={settingsStatus} /></main>}<Footer settings={publicSettings} settingsStatus={settingsStatus} /><a className="back-top" href="#home" aria-label="بازگشت به بالای صفحه"><ArrowDown size={20} /></a>
   </div>;
 }
 

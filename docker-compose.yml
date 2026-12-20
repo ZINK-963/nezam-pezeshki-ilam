@@ -1,0 +1,27 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "127.0.0.1:27017:27017"
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/ilam-medical-council
+      PORT: 4000
+    depends_on:
+      - mongodb
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ./server/uploads:/app/server/uploads
+
+volumes:
+  mongo-data:

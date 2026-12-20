@@ -245,8 +245,7 @@ button {
   min-height: 560px;
   margin-top: 0;
   overflow: hidden;
-  background: #eaf0ff url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png") center 43% / cover
-    no-repeat;
+  background: #eaf0ff;
 }
 .hero:before {
   display: none;
@@ -2020,9 +2019,6 @@ button {
   .hero {
     height: 600px;
     min-height: 600px;
-    background-image: url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png");
-    background-size: cover;
-    background-position: center 36%;
   }
   .hero-grid {
     height: 600px;
@@ -2080,10 +2076,6 @@ button {
 
 /* Final image fitting and responsive polish */
 .hero {
-  background-image: url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png");
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
 }
 .hero-grid {
   height: 560px;
@@ -2637,9 +2629,6 @@ button,
   .hero {
     height: 610px;
     min-height: 610px;
-    background-image: url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png");
-    background-size: cover;
-    background-position: center 42%;
   }
   .hero-grid {
     height: 610px;
@@ -2710,9 +2699,6 @@ button,
   .hero {
     height: 590px;
     min-height: 590px;
-    background-image: url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png");
-    background-size: cover;
-    background-position: center 38%;
   }
   .hero-grid {
     height: 590px;
@@ -4818,10 +4804,6 @@ img.doctor-avatar {
     isolation: isolate;
     overflow: hidden;
     box-shadow: none;
-    background-image: url("/nezam-pezeshki-ilam/images/hero-ilam-banner-desktop.png");
-    background-position: center center;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
   }
 
   .hero::before {
@@ -5092,28 +5074,236 @@ textarea {
   font-family: "Vazirmatn", Tahoma, system-ui, sans-serif !important;
 }
 
-/* Fade the hero to white before the lifted showcase begins. */
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset-inline: 0;
-  bottom: 0;
-  width: auto;
-  display: block !important;
-  height: calc(270px + clamp(150px, 20svh, 230px));
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0.88) 16%,
-    #fff 24%
-  );
-  pointer-events: none;
+/* Keep the hero banner and showcase visually separate and unobstructed. */
+.hero::after,
+.hero:after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
 }
 
 .showcase-section {
   position: relative;
   z-index: 2;
-  margin-top: calc(-150px - clamp(150px, 20svh, 230px));
-  padding-top: 0;
+  margin-top: 0;
+  padding-top: 26px;
+}
+
+/* Public complaint and advertising workflows */
+.service-tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.service-tab-list button,
+.service-tab-list a {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid rgba(75, 106, 180, 0.15);
+  border-radius: 999px;
+  padding: 8px 15px;
+  color: #415db0;
+  background: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+}
+.service-tab-list button.active {
+  color: #fff;
+  background: #3159c7;
+  border-color: #3159c7;
+}
+.complaint-result {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(72, 99, 168, 0.14);
+  border-radius: 18px;
+  background: rgba(239, 244, 255, 0.78);
+}
+.complaint-timeline {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.complaint-timeline div {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-right: 3px solid #4f70d1;
+  background: #fff;
+  border-radius: 10px;
+}
+
+/* Management panel */
+.admin-page {
+  min-height: 72vh;
+  direction: rtl;
+}
+.admin-login-card {
+  width: min(480px, 100%);
+  margin: 50px auto;
+  padding: 32px;
+  border-radius: 24px;
+}
+.admin-login-card h1 {
+  margin: 14px 0 22px;
+  font-size: 26px;
+}
+.admin-login-card label,
+.admin-login-card input {
+  width: 100%;
+}
+.admin-login-card label {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #394a78;
+  font-size: 13px;
+  font-weight: 700;
+}
+.admin-login-card input {
+  height: 46px;
+  border: 1px solid rgba(63, 92, 160, 0.18);
+  border-radius: 12px;
+  padding-inline: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  font-family: inherit;
+}
+.admin-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+  padding-block: 34px;
+}
+.admin-sidebar,
+.admin-content {
+  min-width: 0;
+}
+.admin-sidebar {
+  align-self: start;
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 20px;
+}
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  color: #3155ae;
+}
+.admin-sidebar button {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  padding-inline: 12px;
+  color: #536188;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+.admin-sidebar button.active {
+  color: #fff;
+  background: #3159c7;
+}
+.admin-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.admin-heading span {
+  color: #6a79a0;
+  font-size: 12px;
+}
+.admin-heading h1 {
+  margin: 5px 0 0;
+  font-size: 28px;
+}
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.admin-stat-grid article {
+  display: grid;
+  gap: 7px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 35px rgba(49, 73, 130, 0.08);
+}
+.admin-stat-grid article b {
+  font-size: 25px;
+}
+.admin-stat-grid article span {
+  color: #69789f;
+  font-size: 12px;
+}
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+.admin-table th,
+.admin-table td {
+  border-bottom: 1px solid rgba(76, 99, 155, 0.1);
+  padding: 12px;
+  text-align: right;
+  font-size: 13px;
+}
+.admin-table select {
+  min-height: 36px;
+  border: 1px solid rgba(76, 99, 155, 0.16);
+  border-radius: 9px;
+  padding-inline: 8px;
+  background: #fff;
+  font-family: inherit;
+}
+.admin-organization-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.admin-organization-grid article {
+  padding: 18px;
+  border-radius: 18px;
+}
+
+@media (max-width: 780px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-brand {
+    grid-column: 1 / -1;
+  }
+  .admin-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-organization-grid {
+    grid-template-columns: 1fr;
+  }
 }

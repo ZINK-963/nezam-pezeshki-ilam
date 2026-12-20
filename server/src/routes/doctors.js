@@ -54,7 +54,7 @@ function requireAdmin(req, res, next) {
   }
   try {
     const claims = jwt.verify(token, secret);
-    if (typeof claims !== 'object' || claims.role !== 'admin') {
+    if (typeof claims !== 'object' || !['admin', 'organization_admin', 'super_admin'].includes(claims.role)) {
       return res.status(403).json({ message: 'دسترسی مدیر سامانه لازم است.' });
     }
     return next();

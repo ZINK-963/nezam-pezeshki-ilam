@@ -9,6 +9,7 @@ import '@fontsource/vazirmatn/900.css';
 import '@fontsource/noto-nastaliq-urdu/400.css';
 import App from './App.jsx';
 import './styles.css';
+import './rebuild.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

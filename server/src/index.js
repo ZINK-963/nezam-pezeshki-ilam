@@ -9,6 +9,12 @@ import Doctor from './models/Doctor.js';
 import doctorsRouter from './routes/doctors.js';
 import requestsRouter from './routes/requests.js';
 import authRouter from './routes/auth.js';
+import complaintsRouter from './routes/complaints.js';
+import advertisingRouter from './routes/advertising.js';
+import organizationRouter from './routes/organization.js';
+import adminRouter from './routes/admin.js';
+import contentRouter from './routes/content.js';
+import requireDatabase from './middleware/requireDatabase.js';
 
 const app = express();
 const port = Number(process.env.PORT) || 4000;
@@ -22,6 +28,9 @@ app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
 app.use(express.json({ limit: '20kb' }));
 app.get('/uploads/doctor-photos/:filename', async (req, res, next) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ message: 'سامانه در دسترس نیست؛ اتصال پایگاه داده برقرار نشده است.' });
+    }
     const filename = basename(req.params.filename);
     const publicDoctor = await Doctor.exists({
       photoUrl: `/uploads/doctor-photos/${filename}`,
@@ -45,9 +54,15 @@ app.get('/api/health', (_req, res) => {
   res.status(connected ? 200 : 503).json({ status: connected ? 'ok' : 'database_unavailable', database: connected ? 'connected' : 'disconnected' });
 });
 
+app.use('/api', requireDatabase);
 app.use('/api/doctors', doctorsRouter);
 app.use('/api/requests', requestsRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/complaints', complaintsRouter);
+app.use('/api/advertising', advertisingRouter);
+app.use('/api/organization', organizationRouter);
+app.use('/api/admin', adminRouter);
+app.use('/api/content', contentRouter);
 app.use(express.static(webDist));
 
 app.use((error, _req, res, _next) => {

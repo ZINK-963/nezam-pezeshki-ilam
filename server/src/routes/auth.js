@@ -23,6 +23,9 @@ router.post('/login', loginLimiter, async (req, res, next) => {
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return res.status(401).json({ message: 'اطلاعات ورود صحیح نیست.' });
     }
+    if (user.active === false) {
+      return res.status(403).json({ message: 'این حساب کاربری غیرفعال است.' });
+    }
     if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
       return res.status(503).json({ message: 'ورود در حال حاضر پیکربندی نشده است.' });
     }

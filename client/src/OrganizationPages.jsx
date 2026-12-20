@@ -1,25 +1,11 @@
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft, ArrowUpLeft, BadgeCheck, BriefcaseBusiness, Check, ChevronRight,
   FileText, GraduationCap, HeartPulse, IdCard, Phone, ShieldCheck, Upload,
-  UserRound,
+  UserRound, X,
 } from 'lucide-react';
-
-const boardMembers = Array.from({ length: 7 }, (_, index) => ({
-  slug: `member-${index + 1}`,
-  name: 'نام و نام خانوادگی عضو هیئت‌مدیره',
-  role: 'سمت در حال تکمیل',
-  education: 'مدرک تحصیلی پس از تأیید سازمان درج می‌شود',
-}));
-
-const deputies = [
-  { slug: 'members', title: 'معاونت امور اعضا و پروانه‌ها', lead: 'نام معاون در حال تکمیل', duties: 'پاسخ‌گویی به امور اعضا، پیگیری درخواست‌های پروانه و راهنمایی فرایندهای اداری.' },
-  { slug: 'education', title: 'معاونت آموزش و پژوهش', lead: 'نام معاون در حال تکمیل', duties: 'هماهنگی برنامه‌های آموزش مداوم، بازآموزی و رویدادهای علمی استان.' },
-  { slug: 'supervision', title: 'معاونت نظارت و رسیدگی', lead: 'نام معاون در حال تکمیل', duties: 'راهنمایی درباره مسیرهای نظارتی و ارجاع درخواست‌ها به مراجع ذی‌ربط.' },
-  { slug: 'support', title: 'معاونت پشتیبانی و رفاه', lead: 'نام معاون در حال تکمیل', duties: 'پیگیری پشتیبانی سازمانی و معرفی خدمات رفاهی اعضا.' },
-];
 
 const visitTariffs = [
   ['پزشک عمومی', 3577000, 2674315],
@@ -67,47 +53,139 @@ function ArrowRightIcon() {
 }
 
 function BoardPage() {
-  return <PageShell eyebrow="ارکان سازمان" title="هیئت‌مدیره نظام پزشکی ایلام" text="اطلاعات اعضا پس از دریافت فهرست رسمی سازمان تکمیل خواهد شد.">
-    <div className="people-grid">
-      {boardMembers.map((member, index) => <motion.article className="person-card glass-card" key={member.slug} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .04 }}>
-        <img src={asset('/images/placeholder-person.jpg')} alt="جای عکس عضو هیئت‌مدیره" />
-        <div className="person-copy"><span className="person-role">{member.role}</span><h2>{member.name}</h2><p><GraduationCap size={15} />{member.education}</p><a className="button person-button" href={`#/board/${member.slug}`}>مشاهده سوابق <ArrowLeft size={15} /></a></div>
+  const [members, setMembers] = useState([]);
+  const [loadState, setLoadState] = useState('loading');
+  useEffect(() => {
+    let active = true;
+    async function loadMembers() {
+      try {
+        const response = await fetch('/api/organization/board');
+        if (!response.ok) throw new Error('فهرست اعضا در دسترس نیست.');
+        const data = await response.json();
+        if (!active) return;
+        const activeMembers = Array.isArray(data.members) ? data.members : [];
+        setMembers(activeMembers);
+        setLoadState(activeMembers.length ? 'ready' : 'empty');
+      } catch {
+        if (active) setLoadState('unavailable');
+      }
+    }
+    loadMembers();
+    return () => { active = false; };
+  }, []);
+  return <PageShell eyebrow="ارکان سازمان" title="هیئت‌مدیره نظام پزشکی ایلام" text="فهرست اعضایی که برای انتشار در سامانه ثبت شده‌اند.">
+    {loadState === 'loading' && <div className="content-empty" role="status">در حال دریافت فهرست رسمی اعضا…</div>}
+    {loadState === 'unavailable' && <div className="content-empty" role="status"><ShieldCheck size={26} /><div><h3>فهرست اعضا موقتاً در دسترس نیست</h3><p>لطفاً بعداً دوباره تلاش کنید یا اطلاعات را از مرجع رسمی استعلام کنید.</p></div></div>}
+    {loadState === 'empty' && <div className="content-empty" role="status"><ShieldCheck size={26} /><div><h3>فهرست رسمی هنوز منتشر نشده است</h3><p>پس از تأیید اطلاعات سازمان، نام و سوابق اعضا در این بخش نمایش داده می‌شود.</p></div></div>}
+    {loadState === 'ready' && <div className="people-grid">
+      {members.map((member, index) => <motion.article className="person-card glass-card" key={member._id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .04 }}>
+        {member.photoUrl ? <img src={member.photoUrl} alt={`تصویر ${member.name}`} loading="lazy" /> : <span className="person-avatar" aria-hidden="true"><UserRound size={36} /></span>}
+        <div className="person-copy"><span className="person-role">{member.role}</span><h2>{member.name}</h2>{member.education && <p><GraduationCap size={15} />{member.education}</p>}<a className="button person-button" href={`#/board/${member._id}`}>مشاهده سوابق <ArrowLeft size={15} /></a></div>
       </motion.article>)}
-    </div>
-    <p className="content-disclaimer"><ShieldCheck size={17} /> نام و سوابق نمونه‌ای درج نشده‌اند؛ جایگزینی اطلاعات واقعی نیازمند تأیید سازمان است.</p>
+    </div>}
   </PageShell>;
 }
 
 function BoardProfile({ slug }) {
-  const member = boardMembers.find((item) => item.slug === slug);
-  if (!member) return <NotFound />;
+  const [member, setMember] = useState(null);
+  const [loadState, setLoadState] = useState('loading');
+  useEffect(() => {
+    let active = true;
+    async function loadMember() {
+      try {
+        const response = await fetch(`/api/organization/board/${encodeURIComponent(slug)}`);
+        if (response.status === 404) {
+          if (active) setLoadState('not-found');
+          return;
+        }
+        if (!response.ok) throw new Error('سوابق عضو در دسترس نیست.');
+        const data = await response.json();
+        if (active) {
+          setMember(data.member);
+          setLoadState('ready');
+        }
+      } catch {
+        if (active) setLoadState('unavailable');
+      }
+    }
+    loadMember();
+    return () => { active = false; };
+  }, [slug]);
+  if (loadState === 'not-found') return <NotFound />;
+  if (loadState !== 'ready') return <PageShell eyebrow="سوابق و اطلاعات" title={loadState === 'loading' ? 'در حال دریافت سوابق…' : 'سوابق عضو در دسترس نیست'} text={loadState === 'unavailable' ? 'لطفاً بعداً دوباره تلاش کنید.' : ''} />;
   return <PageShell eyebrow="سوابق و اطلاعات" title={member.name} text="صفحه اختصاصی عضو هیئت‌مدیره">
     <article className="profile-panel glass-card">
-      <img src={asset('/images/placeholder-person.jpg')} alt="جای عکس عضو هیئت‌مدیره" />
-      <div><span className="person-role">{member.role}</span><h2>{member.name}</h2><p><GraduationCap size={16} />{member.education}</p><p><BriefcaseBusiness size={16} />سوابق حرفه‌ای پس از تأیید سازمان درج می‌شود.</p><p><BadgeCheck size={16} />اطلاعات عضویت و مسئولیت‌ها در انتظار تکمیل</p><a className="button person-button" href="#/board"><ArrowLeft size={15} /> بازگشت به هیئت‌مدیره</a></div>
+      {member.photoUrl ? <img src={member.photoUrl} alt={`تصویر ${member.name}`} /> : <span className="profile-avatar" aria-hidden="true"><UserRound size={64} /></span>}
+      <div><span className="person-role">{member.role}</span><h2>{member.name}</h2>{member.education && <p><GraduationCap size={16} />{member.education}</p>}{member.biography && <p><BriefcaseBusiness size={16} />{member.biography}</p>}{(member.termStart || member.termEnd) && <p><BadgeCheck size={16} />دورهٔ مسئولیت: {member.termStart ? new Date(member.termStart).toLocaleDateString('fa-IR') : '—'} تا {member.termEnd ? new Date(member.termEnd).toLocaleDateString('fa-IR') : '—'}</p>}<a className="button person-button" href="#/board"><ArrowLeft size={15} /> بازگشت به هیئت‌مدیره</a></div>
     </article>
   </PageShell>;
 }
 
 function DeputiesPage() {
-  return <PageShell eyebrow="ساختار اجرایی" title="معاونت‌های سازمان" text="نمونه دسته‌بندی حوزه‌هاست؛ عناوین نهایی، مسئولان و مسیر ارتباطی پس از تأیید سازمان جایگزین می‌شوند.">
-    <div className="deputy-grid">
-      {deputies.map((deputy, index) => <motion.a className="deputy-card glass-card" href={`#/deputies/${deputy.slug}`} key={deputy.slug} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .05 }}>
-        <img src={asset('/images/placeholder-person.jpg')} alt="جای عکس معاون" />
-        <span className="person-role">معاونت سازمان</span><h2>{deputy.title}</h2><p><UserRound size={15} />{deputy.lead}</p><span className="text-link">شرح وظایف <ArrowLeft size={15} /></span>
+  const [items, setItems] = useState([]);
+  const [loadState, setLoadState] = useState('loading');
+  useEffect(() => {
+    let active = true;
+    async function loadUnits() {
+      try {
+        const response = await fetch('/api/organization/units');
+        if (!response.ok) throw new Error('ساختار سازمان در دسترس نیست.');
+        const data = await response.json();
+        if (!active) return;
+        const activeUnits = Array.isArray(data.units) ? data.units : [];
+        setItems(activeUnits);
+        setLoadState(activeUnits.length ? 'ready' : 'empty');
+      } catch {
+        if (active) setLoadState('unavailable');
+      }
+    }
+    loadUnits();
+    return () => { active = false; };
+  }, []);
+  return <PageShell eyebrow="ساختار اجرایی" title="واحدهای سازمان" text="اطلاعات ساختار اجرایی فقط پس از تأیید رسمی منتشر می‌شود.">
+    {loadState === 'loading' && <div className="content-empty" role="status">در حال دریافت ساختار رسمی سازمان…</div>}
+    {loadState === 'unavailable' && <div className="content-empty" role="status"><BriefcaseBusiness size={26} /><div><h3>ساختار سازمان موقتاً در دسترس نیست</h3><p>لطفاً بعداً دوباره تلاش کنید.</p></div></div>}
+    {loadState === 'empty' && <div className="content-empty" role="status"><BriefcaseBusiness size={26} /><div><h3>اطلاعات ساختار هنوز منتشر نشده است</h3><p>واحدها و مسئولان پس از تأیید سازمان در این بخش نمایش داده می‌شوند.</p></div></div>}
+    {loadState === 'ready' && <div className="deputy-grid">
+      {items.map((unit, index) => <motion.a className="deputy-card glass-card" href={`#/deputies/${encodeURIComponent(unit.slug)}`} key={unit._id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .05 }}>
+        <span className="deputy-icon" aria-hidden="true"><BriefcaseBusiness size={28} /></span>
+        <span className="person-role">واحد سازمانی</span><h2>{unit.title}</h2>{unit.leadName && <p><UserRound size={15} />{unit.leadName}</p>}<span className="text-link">شرح وظایف <ArrowLeft size={15} /></span>
       </motion.a>)}
-    </div>
-    <p className="content-disclaimer"><ShieldCheck size={17} /> اسامی مسئولان و شماره تماس مستقیم پس از تأیید سازمان منتشر می‌شود.</p>
+    </div>}
   </PageShell>;
 }
 
 function DeputyProfile({ slug }) {
-  const deputy = deputies.find((item) => item.slug === slug);
-  if (!deputy) return <NotFound />;
-  return <PageShell eyebrow="شرح وظایف و ارتباط" title={deputy.title} text={deputy.lead}>
+  const [unit, setUnit] = useState(null);
+  const [loadState, setLoadState] = useState('loading');
+  useEffect(() => {
+    let active = true;
+    async function loadUnit() {
+      try {
+        const response = await fetch(`/api/organization/units/${encodeURIComponent(slug)}`);
+        if (response.status === 404) {
+          if (active) setLoadState('not-found');
+          return;
+        }
+        if (!response.ok) throw new Error('اطلاعات واحد سازمانی در دسترس نیست.');
+        const data = await response.json();
+        if (active) {
+          setUnit(data.unit);
+          setLoadState('ready');
+        }
+      } catch {
+        if (active) setLoadState('unavailable');
+      }
+    }
+    loadUnit();
+    return () => { active = false; };
+  }, [slug]);
+  if (loadState === 'not-found') return <NotFound />;
+  if (loadState !== 'ready') return <PageShell eyebrow="ساختار سازمان" title={loadState === 'loading' ? 'در حال دریافت اطلاعات…' : 'اطلاعات واحد در دسترس نیست'} text={loadState === 'unavailable' ? 'لطفاً بعداً دوباره تلاش کنید.' : ''} />;
+  return <PageShell eyebrow="شرح وظایف و ارتباط" title={unit.title} text={unit.leadName}>
     <article className="profile-panel glass-card">
-      <img src={asset('/images/placeholder-person.jpg')} alt="جای عکس معاون" />
-      <div><span className="person-role">مسئولیت‌ها</span><h2>{deputy.title}</h2><p>{deputy.duties}</p><p><Phone size={16} />شماره تماس مستقیم پس از تأیید سازمان درج می‌شود.</p><a className="button person-button" href="#contact">راهنمایی و مشاوره <ArrowLeft size={15} /></a><a className="plain-back" href="#/deputies">فهرست معاونت‌ها</a></div>
+      <span className="profile-avatar" aria-hidden="true"><BriefcaseBusiness size={64} /></span>
+      <div><span className="person-role">مسئولیت‌ها</span><h2>{unit.title}</h2>{unit.duties && <p>{unit.duties}</p>}{unit.leadName && <p><UserRound size={16} />مسئول واحد: {unit.leadName}</p>}<p><Phone size={16} />اطلاعات تماس رسمی هنوز اعلام نشده است.</p><a className="button person-button" href="#contact">راهنمایی و مشاوره <ArrowLeft size={15} /></a><a className="plain-back" href="#/deputies">فهرست واحدها</a></div>
     </article>
   </PageShell>;
 }
@@ -211,18 +289,218 @@ function DoctorRegistrationPage() {
   </PageShell>;
 }
 
+function ComplaintPage() {
+  const [mode, setMode] = useState('submit');
+  const [form, setForm] = useState({ name: '', phone: '', nationalId: '', email: '', subject: '', category: 'خدمات سازمان', against: '', description: '', occurredAt: '', location: '' });
+  const [files, setFiles] = useState([]);
+  const [tracking, setTracking] = useState({ ticketId: '', phone: '' });
+  const [status, setStatus] = useState({ loading: false, message: '', error: false });
+  const [tracked, setTracked] = useState(null);
+
+  function update(key, value) { setForm((current) => ({ ...current, [key]: value })); }
+  async function submit(event) {
+    event.preventDefault();
+    setStatus({ loading: true, message: '', error: false });
+    try {
+      const payload = new FormData();
+      Object.entries(form).forEach(([key, value]) => payload.append(key, value));
+      files.forEach((file) => payload.append('attachments', file));
+      const response = await fetch('/api/complaints', { method: 'POST', body: payload });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'ثبت شکایت انجام نشد.');
+      setStatus({ loading: false, message: `شکایت ثبت شد. کد رهگیری: ${data.ticketId}`, error: false });
+      setForm({ name: '', phone: '', nationalId: '', email: '', subject: '', category: 'خدمات سازمان', against: '', description: '', occurredAt: '', location: '' });
+      setFiles([]);
+    } catch (error) {
+      setStatus({ loading: false, message: error.message || 'ارتباط با سامانه برقرار نشد.', error: true });
+    }
+  }
+
+  return <PageShell eyebrow="ثبت و پیگیری" title="سامانه ثبت شکایات مردمی" text="این فرم برای ثبت اولیه و پیگیری سازمانی طراحی شده است و جایگزین فرآیند رسمی قانونی و انتظامی نیست.">
+    <div className="service-tab-list" role="tablist">
+      <button type="button" className={mode === 'submit' ? 'active' : ''} onClick={() => setMode('submit')}>ثبت شکایت</button>
+      <button type="button" className={mode === 'track' ? 'active' : ''} onClick={() => setMode('track')}>پیگیری شکایت</button>
+    </div>
+    {mode === 'submit' ? <form className="registration-layout" onSubmit={submit}>
+      <div className="registration-form glass-card">
+        <div className="form-row">
+          <label>نام و نام خانوادگی<input required minLength="3" maxLength="100" value={form.name} onChange={(event) => update('name', event.target.value)} /></label>
+          <label>شماره همراه<input required pattern="09[0-9]{9}" inputMode="numeric" value={form.phone} onChange={(event) => update('phone', normalizeDigits(event.target.value))} /></label>
+        </div>
+        <div className="form-row">
+          <label>کد ملی اختیاری<input inputMode="numeric" maxLength="10" value={form.nationalId} onChange={(event) => update('nationalId', normalizeDigits(event.target.value))} /></label>
+          <label>ایمیل اختیاری<input type="email" maxLength="160" value={form.email} onChange={(event) => update('email', event.target.value)} /></label>
+        </div>
+        <label>موضوع شکایت<input required maxLength="160" value={form.subject} onChange={(event) => update('subject', event.target.value)} /></label>
+        <div className="form-row">
+          <label>دسته‌بندی<select value={form.category} onChange={(event) => update('category', event.target.value)}><option>خدمات سازمان</option><option>رفتار حرفه‌ای</option><option>مجوز یا پروانه</option><option>اطلاعیه یا تعرفه</option><option>موضوع دیگری</option></select></label>
+          <label>شخص یا مجموعه مورد شکایت<input maxLength="160" value={form.against} onChange={(event) => update('against', event.target.value)} /></label>
+        </div>
+        <div className="form-row">
+          <label>تاریخ وقوع<input type="date" value={form.occurredAt} onChange={(event) => update('occurredAt', event.target.value)} /></label>
+          <label>محل وقوع<input maxLength="200" value={form.location} onChange={(event) => update('location', event.target.value)} /></label>
+        </div>
+        <label>شرح کامل<textarea required minLength="20" maxLength="4000" rows="5" value={form.description} onChange={(event) => update('description', event.target.value)} /></label>
+        <label className="photo-upload"><span><Upload size={17} /> پیوست‌ها تا ۵ فایل، هر فایل حداکثر ۵ مگابایت</span><input type="file" multiple accept=".pdf,image/jpeg,image/png" onChange={(event) => setFiles(Array.from(event.target.files || []).slice(0, 5))} /></label>
+        {status.message && <p className={status.error ? 'form-status form-error' : 'form-status'}>{status.message}</p>}
+        <button className="button button-primary form-submit" disabled={status.loading}>{status.loading ? 'در حال ثبت…' : 'ثبت شکایت'} <ArrowLeft size={16} /></button>
+      </div>
+      <aside className="registration-aside glass-card"><span className="aside-icon"><ShieldCheck size={24} /></span><h2>حفظ حریم خصوصی</h2><ul><li><Check size={15} />مدارک فقط برای افراد مجاز قابل دسترس است.</li><li><Check size={15} />پیگیری با کد رهگیری و شماره همراه انجام می‌شود.</li><li><Check size={15} />اطلاعات داخلی دیگران در پاسخ عمومی نمایش داده نمی‌شود.</li></ul></aside>
+    </form> : <form className="registration-layout" onSubmit={async (event) => {
+      event.preventDefault();
+      setStatus({ loading: true, message: '', error: false });
+      setTracked(null);
+      try {
+        const response = await fetch('/api/complaints/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tracking) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'پیگیری انجام نشد.');
+        setTracked(data.complaint);
+      } catch (error) { setStatus({ loading: false, message: error.message, error: true }); return; }
+      setStatus({ loading: false, message: '', error: false });
+    }}>
+      <div className="registration-form glass-card">
+        <label>کد رهگیری<input required value={tracking.ticketId} onChange={(event) => setTracking((current) => ({ ...current, ticketId: normalizeDigits(event.target.value) }))} placeholder="CM-..." /></label>
+        <label>شماره همراه<input required pattern="09[0-9]{9}" inputMode="numeric" value={tracking.phone} onChange={(event) => setTracking((current) => ({ ...current, phone: normalizeDigits(event.target.value) }))} /></label>
+        <button className="button button-primary form-submit" disabled={status.loading}>{status.loading ? 'در حال بررسی…' : 'نمایش وضعیت'} <ArrowLeft size={16} /></button>
+        {status.message && <p className={status.error ? 'form-status form-error' : 'form-status'}>{status.message}</p>}
+        {tracked && <div className="complaint-result"><h2>{tracked.subject}</h2><p>شماره پرونده: <b>{tracked.ticketId}</b></p><p>وضعیت فعلی: <b>{tracked.status}</b></p>{tracked.publicResponse && <p>{tracked.publicResponse}</p>}<div className="complaint-timeline">{tracked.timeline.map((item, index) => <div key={`${item.status}-${index}`}><b>{item.title}</b><span>{item.description}</span><small>{item.changedAt ? new Date(item.changedAt).toLocaleString('fa-IR') : ''}</small></div>)}</div></div>}
+      </div>
+      <aside className="registration-aside glass-card"><h2>اطلاعات قابل مشاهده</h2><p>فقط وضعیت، مراحل عمومی، توضیحات قابل انتشار و پاسخ نهایی نمایش داده می‌شود.</p></aside>
+    </form>}
+  </PageShell>;
+}
+function AdvertisingPage() {
+  const [mode, setMode] = useState('submit');
+  const [form, setForm] = useState({ applicantName: '', phone: '', organizationName: '', advertisementType: 'تبلیغات اینترنتی', mediaPlatform: '', description: '' });
+  const [files, setFiles] = useState([]);
+  const [fileError, setFileError] = useState('');
+  const attachmentInputRef = useRef(null);
+  const [tracking, setTracking] = useState({ ticketId: '', phone: '' });
+  const [status, setStatus] = useState({ loading: false, message: '', error: false });
+  const [tracked, setTracked] = useState(null);
+
+  function update(key, value) { setForm((current) => ({ ...current, [key]: value })); }
+  function selectAttachments(event) {
+    const selected = Array.from(event.currentTarget.files || []);
+    const invalidType = selected.find((file) => !['application/pdf', 'image/jpeg', 'image/png'].includes(file.type));
+    const oversized = selected.find((file) => file.size > 5 * 1024 * 1024);
+    if (selected.length > 5 || invalidType || oversized) {
+      setFiles([]);
+      event.currentTarget.value = '';
+      setFileError(selected.length > 5 ? 'حداکثر ۵ فایل می‌توانید پیوست کنید.' : invalidType ? 'فرمت مجاز فایل‌ها PDF، JPG یا PNG است.' : 'حجم هر فایل نباید بیشتر از ۵ مگابایت باشد.');
+      return;
+    }
+    setFiles(selected);
+    setFileError('');
+  }
+  function clearAttachments() {
+    setFiles([]);
+    setFileError('');
+    if (attachmentInputRef.current) attachmentInputRef.current.value = '';
+  }
+  function changeMode(nextMode) {
+    setMode(nextMode);
+    setStatus({ loading: false, message: '', error: false });
+    setTracked(null);
+  }
+  async function submit(event) {
+    event.preventDefault();
+    if (fileError) {
+      setStatus({ loading: false, message: fileError, error: true });
+      return;
+    }
+    setStatus({ loading: true, message: '', error: false });
+    try {
+      const payload = new FormData();
+      Object.entries(form).forEach(([key, value]) => payload.append(key, value));
+      files.forEach((file) => payload.append('attachments', file));
+      const response = await fetch('/api/advertising', { method: 'POST', body: payload });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'ثبت درخواست انجام نشد.');
+      setStatus({ loading: false, message: `${data.notice} کد رهگیری داخلی: ${data.ticketId}`, error: false });
+      setForm({ applicantName: '', phone: '', organizationName: '', advertisementType: 'تبلیغات اینترنتی', mediaPlatform: '', description: '' });
+      clearAttachments();
+    } catch (error) {
+      setStatus({ loading: false, message: error.message || 'ارتباط با سامانه برقرار نشد.', error: true });
+    }
+  }
+
+  async function track(event) {
+    event.preventDefault();
+    setStatus({ loading: true, message: '', error: false });
+    setTracked(null);
+    try {
+      const response = await fetch('/api/advertising/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tracking) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'پیگیری انجام نشد.');
+      setTracked(data.request);
+    } catch (error) {
+      setStatus({ loading: false, message: error.message || 'پیگیری درخواست انجام نشد.', error: true });
+      return;
+    }
+    setStatus({ loading: false, message: '', error: false });
+  }
+
+  return <PageShell eyebrow="تبلیغات پزشکی" title="درخواست مجوز تبلیغات" text="این صفحه درخواست داخلی بررسی را ثبت می‌کند و مجوز رسمی صادر نمی‌کند. برای ثبت یا پیگیری رسمی مجوز، از سامانه سیتا استفاده کنید.">
+    <div className="advertising-workflow">
+      <div className="service-tab-list" role="group" aria-label="عملیات درخواست تبلیغات">
+        <button type="button" className={mode === 'submit' ? 'active' : ''} aria-pressed={mode === 'submit'} onClick={() => changeMode('submit')}>ثبت درخواست بررسی</button>
+        <button type="button" className={mode === 'track' ? 'active' : ''} aria-pressed={mode === 'track'} onClick={() => changeMode('track')}>پیگیری درخواست داخلی</button>
+        <a href="https://sita.irimc.org/" target="_blank" rel="noreferrer">ورود به سامانه سیتا <ArrowUpLeft size={15} /></a>
+      </div>
+      {mode === 'submit' ? <form className="registration-layout" onSubmit={submit}>
+        <div className="registration-form glass-card">
+          <div className="form-row">
+            <label>نام متقاضی<input required minLength="3" maxLength="120" autoComplete="name" value={form.applicantName} onChange={(event) => update('applicantName', event.target.value)} /></label>
+            <label>شماره همراه<input required pattern="09[0-9]{9}" inputMode="numeric" autoComplete="tel-national" value={form.phone} onChange={(event) => update('phone', normalizeDigits(event.target.value))} /></label>
+          </div>
+          <label>نام مجموعه یا مرکز (اختیاری)<input maxLength="160" value={form.organizationName} onChange={(event) => update('organizationName', event.target.value)} /></label>
+          <div className="form-row">
+            <label>نوع تبلیغ<select value={form.advertisementType} onChange={(event) => update('advertisementType', event.target.value)}><option>تبلیغات اینترنتی</option><option>تبلیغات محیطی</option><option>تبلیغات چاپی</option><option>تبلیغات رسانه‌ای</option></select></label>
+            <label>رسانه یا بستر تبلیغ<input required maxLength="120" value={form.mediaPlatform} onChange={(event) => update('mediaPlatform', event.target.value)} placeholder="وب‌سایت، اینستاگرام، بیلبورد..." /></label>
+          </div>
+          <label>شرح درخواست<textarea required minLength="20" maxLength="4000" rows="5" value={form.description} onChange={(event) => update('description', event.target.value)} /></label>
+          <label className="photo-upload"><span><Upload size={17} /> پیوست اختیاری: PDF، JPG یا PNG؛ حداکثر ۵ فایل و هر فایل ۵ مگابایت</span><input ref={attachmentInputRef} type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={selectAttachments} /></label>
+          {fileError && <div className="advertising-file-error" role="alert"><span>{fileError}</span><button type="button" onClick={clearAttachments}>ادامه بدون پیوست</button></div>}
+          {files.length > 0 && <div className="advertising-attachments"><div><b>{files.length} فایل انتخاب شده</b><button type="button" onClick={clearAttachments}><X size={15} /> حذف فایل‌ها</button></div><ul>{files.map((file) => <li key={`${file.name}-${file.lastModified}`}><FileText size={15} /><span>{file.name}</span><small>{(file.size / (1024 * 1024)).toFixed(2)} مگابایت</small></li>)}</ul></div>}
+          {status.message && <p className={status.error ? 'form-status form-error' : 'form-status'} role={status.error ? 'alert' : 'status'}>{status.message}</p>}
+          <button className="button button-primary form-submit" disabled={status.loading}>{status.loading ? 'در حال ثبت…' : 'ثبت درخواست بررسی'} <ArrowLeft size={16} /></button>
+        </div>
+        <aside className="registration-aside advertising-aside glass-card"><span className="aside-icon"><ShieldCheck size={24} /></span><h2>مسیر رسمی صدور مجوز</h2><p>فرم این سایت فقط یک درخواست داخلی برای بررسی است. تأیید یا صدور مجوز تبلیغات از طریق این سامانه انجام نمی‌شود.</p><ul><li><Check size={15} />برای درخواست رسمی به سیتا مراجعه کنید.</li><li><Check size={15} />برای پیگیری این فرم، کد داخلی و شماره همراه لازم است.</li><li><Check size={15} />مدارک محرمانه یا اطلاعات پزشکی افراد را پیوست نکنید.</li></ul><a className="button button-primary" href="https://sita.irimc.org/" target="_blank" rel="noreferrer">رفتن به سامانه سیتا <ArrowUpLeft size={15} /></a></aside>
+      </form> : <form className="registration-layout" onSubmit={track}>
+        <div className="registration-form glass-card">
+          <label>کد رهگیری داخلی<input required pattern="AD-[A-Z0-9]{10}" maxLength="13" autoCapitalize="characters" value={tracking.ticketId} onChange={(event) => setTracking((current) => ({ ...current, ticketId: event.target.value.toUpperCase() }))} placeholder="AD-XXXXXXXXXX" /></label>
+          <label>شماره همراه<input required pattern="09[0-9]{9}" inputMode="numeric" autoComplete="tel-national" value={tracking.phone} onChange={(event) => setTracking((current) => ({ ...current, phone: normalizeDigits(event.target.value) }))} /></label>
+          <button className="button button-primary form-submit" disabled={status.loading}>{status.loading ? 'در حال بررسی…' : 'نمایش وضعیت'} <ArrowLeft size={16} /></button>
+          {status.message && <p className={status.error ? 'form-status form-error' : 'form-status'} role={status.error ? 'alert' : 'status'}>{status.message}</p>}
+          {tracked && <div className="complaint-result"><h2>{tracked.advertisementType}</h2><p>کد رهگیری داخلی: <b>{tracked.ticketId}</b></p><p>رسانه: <b>{tracked.mediaPlatform}</b></p><p>وضعیت درخواست: <b>{tracked.status}</b></p><p>{tracked.notice}</p>{tracked.statusHistory?.length > 0 && <div className="complaint-timeline">{tracked.statusHistory.map((item, index) => <div key={`${item.status}-${index}`}><b>{item.status}</b>{item.publicDescription && <span>{item.publicDescription}</span>}<small>{item.changedAt ? new Date(item.changedAt).toLocaleString('fa-IR') : ''}</small></div>)}</div>}</div>}
+        </div>
+        <aside className="registration-aside advertising-aside glass-card"><span className="aside-icon"><ShieldCheck size={24} /></span><h2>پیگیری از مرجع رسمی</h2><p>این کد فقط وضعیت درخواست داخلی را نشان می‌دهد و جایگزین کد یا وضعیت پرونده در سامانه سیتا نیست.</p><a className="button button-primary" href="https://sita.irimc.org/" target="_blank" rel="noreferrer">پیگیری در سامانه سیتا <ArrowUpLeft size={15} /></a></aside>
+      </form>}
+    </div>
+  </PageShell>;
+}
+
 function NotFound() {
   return <PageShell eyebrow="صفحه پیدا نشد" title="این صفحه در دسترس نیست"><a className="button person-button" href="#/board">بازگشت به هیئت‌مدیره <ArrowLeft size={15} /></a></PageShell>;
 }
 
 export default function OrganizationPage({ path }) {
-  const [root, slug] = path.split('/');
+  const [root, encodedSlug] = path.split('/');
+  let slug = encodedSlug;
+  try {
+    slug = decodeURIComponent(encodedSlug || '');
+  } catch {
+    return <NotFound />;
+  }
   if (root === 'board' && slug) return <BoardProfile slug={slug} />;
   if (root === 'board') return <BoardPage />;
   if (root === 'deputies' && slug) return <DeputyProfile slug={slug} />;
   if (root === 'deputies') return <DeputiesPage />;
   if (root === 'tariffs') return <TariffsPage />;
   if (root === 'doctor-register') return <DoctorRegistrationPage />;
+  if (root === 'complaints') return <ComplaintPage />;
+  if (root === 'advertising') return <AdvertisingPage />;
   return <NotFound />;
 }
 
