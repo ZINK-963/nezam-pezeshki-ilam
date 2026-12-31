@@ -86,7 +86,7 @@ function ArrowRightIcon() {
 }
 
 function BoardRoster() {
-  const [additionalMembers, setAdditionalMembers] = useState([]);
+  const [boardMembers, setBoardMembers] = useState([]);
   const [loadError, setLoadError] = useState(false);
   useEffect(() => {
     let active = true;
@@ -96,10 +96,7 @@ function BoardRoster() {
         if (!response.ok) throw new Error('فهرست تکمیلی هیئت‌مدیره در دسترس نیست.');
         const data = await response.json();
         if (!active) return;
-        const additions = Array.isArray(data.members) ? data.members.filter((member) => (
-          !officialBoardRoster.some(([name]) => name === member.name?.trim())
-        )) : [];
-        setAdditionalMembers(additions);
+        setBoardMembers(Array.isArray(data.members) ? data.members : []);
       } catch {
         if (active) setLoadError(true);
       }
@@ -107,25 +104,45 @@ function BoardRoster() {
     loadMembers();
     return () => { active = false; };
   }, []);
-  const rows = [
-    ...officialBoardRoster,
-    ...additionalMembers.map((member) => [member.name, member.role]),
+  const membersByName = new Map(boardMembers.map((member) => [member.name?.trim(), member]));
+  const members = [
+    ...officialBoardRoster.map(([name, role]) => ({
+      name,
+      role,
+      photoUrl: membersByName.get(name)?.photoUrl,
+    })),
+    ...boardMembers
+      .filter((member) => !officialBoardRoster.some(([name]) => name === member.name?.trim()))
+      .map(({ name, role, photoUrl }) => ({ name, role, photoUrl })),
   ];
   return <section className="board-roster" aria-labelledby="board-roster-title">
     <div className="section-heading"><div><span className="section-tag">ارکان سازمان</span><h2 id="board-roster-title">اعضای هیئت‌مدیره</h2><p>اسامی و مسئولیت‌ها مطابق فهرست ارسالی سازمان.</p></div></div>
     {loadError && <p className="board-roster-status" role="status">فهرست ارسالی سازمان نمایش داده می‌شود؛ دریافت اطلاعات تکمیلی سامانه ممکن نشد.</p>}
-    <div className="board-roster-scroll">
-      <table className="board-roster-table">
-        <thead><tr><th scope="col">ردیف</th><th scope="col">نام و نام خانوادگی</th><th scope="col">سمت در سازمان</th></tr></thead>
-        <tbody>{rows.map(([name, role], index) => <tr key={`${name}-${role}`}><td>{(index + 1).toLocaleString('fa-IR')}</td><th scope="row">{name}</th><td>{role}</td></tr>)}</tbody>
-      </table>
+    <div className="board-member-grid">
+      {members.map((member, index) => <BoardMemberCard key={`${member.name}-${member.role}`} member={member} index={index} />)}
     </div>
   </section>;
 }
 
-function PersonnelPage() {
-  return <PageShell eyebrow="اطلاعات سازمان" title="پرسنل سازمان" text="این فهرست برای کارکنان سازمان است و با فهرست اعضای جامعه پزشکی تفاوت دارد.">
-    <div className="content-empty" role="status"><BriefcaseBusiness size={26} /><div><h2>فهرست پرسنل هنوز منتشر نشده است</h2><p>اسامی کارکنان پس از دریافت و تأیید اطلاعات رسمی در این بخش قرار می‌گیرد.</p></div></div>
+function BoardMemberCard({ member, index }) {
+  const [photoFailed, setPhotoFailed] = useState(false);
+  return <article className="board-member-card">
+    <div className="board-member-photo">
+      {member.photoUrl && !photoFailed
+        ? <img src={member.photoUrl} alt={`تصویر ${member.name}`} loading="lazy" decoding="async" onError={() => setPhotoFailed(true)} />
+        : <div className="board-member-photo-placeholder" aria-label={`تصویر ${member.name} ثبت نشده است`}><UserRound size={58} strokeWidth={1.4} /><span>تصویر ثبت نشده</span></div>}
+      <span className="board-member-index">{(index + 1).toLocaleString('fa-IR')}</span>
+    </div>
+    <div className="board-member-info">
+      <span className="board-member-role">{member.role}</span>
+      <h3>{member.name}</h3>
+    </div>
+  </article>;
+}
+
+function BoardPage() {
+  return <PageShell eyebrow="ارکان سازمان" title="هیئت‌مدیره" text="فهرست اعضا و مسئولیت‌های سازمانی هیئت‌مدیره.">
+    <BoardRoster />
   </PageShell>;
 }
 
@@ -185,8 +202,7 @@ function DeputiesPage() {
     loadUnits();
     return () => { active = false; };
   }, []);
-  return <PageShell eyebrow="ساختار سازمان" title="ساختار سازمان و هیئت‌مدیره" text="فهرست هیئت‌مدیره و واحدهای اجرایی سازمان را در این صفحه ببینید.">
-    <BoardRoster />
+  return <PageShell eyebrow="ساختار سازمان" title="ساختار سازمان" text="واحدهای اجرایی و شرح وظایف سازمان را در این صفحه ببینید.">
     {loadState === 'loading' && <div className="content-empty" role="status">در حال دریافت ساختار رسمی سازمان…</div>}
     {loadState === 'unavailable' && <div className="content-empty" role="status"><BriefcaseBusiness size={26} /><div><h3>ساختار سازمان موقتاً در دسترس نیست</h3><p>لطفاً بعداً دوباره تلاش کنید.</p></div></div>}
     {loadState === 'empty' && <div className="content-empty" role="status"><BriefcaseBusiness size={26} /><div><h3>اطلاعات ساختار هنوز منتشر نشده است</h3><p>واحدها و مسئولان پس از تأیید سازمان در این بخش نمایش داده می‌شوند.</p></div></div>}
@@ -572,8 +588,7 @@ export default function OrganizationPage({ path }) {
     return <NotFound />;
   }
   if (root === 'board' && slug) return <BoardProfile slug={slug} />;
-  if (root === 'board') return <DeputiesPage />;
-  if (root === 'personnel') return <PersonnelPage />;
+  if (root === 'board') return <BoardPage />;
   if (root === 'deputies' && slug) return <DeputyProfile slug={slug} />;
   if (root === 'deputies') return <DeputiesPage />;
   if (root === 'tariffs') return <TariffsPage />;

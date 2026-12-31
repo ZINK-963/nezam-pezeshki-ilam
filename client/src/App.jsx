@@ -29,7 +29,7 @@ const heroShortcuts = [
 
 const showcaseSlides = [
   { icon: Stethoscope, eyebrow: 'دسترسی آسان و شفاف', title: 'خدمات حرفه‌ای برای جامعه پزشکی', text: 'راهنمای خدمات، مسیر پیگیری و اطلاعات موردنیاز اعضای سازمان در یک نگاه.', action: 'مشاهده خدمات', href: '#services' },
-  { icon: Users, eyebrow: 'ارکان سازمان', title: 'آشنایی با هیئت‌مدیره', text: 'فهرست اعضا و مسئولیت‌های سازمانی را در ساختار سازمان ببینید.', action: 'مشاهده ساختار سازمان', href: '#/deputies' },
+  { icon: Users, eyebrow: 'ارکان سازمان', title: 'آشنایی با هیئت‌مدیره', text: 'فهرست اعضا و مسئولیت‌های سازمانی را در صفحه هیئت‌مدیره ببینید.', action: 'مشاهده هیئت‌مدیره', href: '#/board' },
   { icon: FileText, eyebrow: 'ابلاغیه‌ها', title: 'تعرفه‌های خدمات پزشکی', text: 'جدول تعرفه‌ها و اسناد رسمی را در صفحهٔ تعرفه‌ها ببینید.', action: 'مشاهده تعرفه‌ها', href: '#/tariffs' },
   { icon: Building2, eyebrow: 'ساختار سازمان', title: 'واحدها و شرح وظایف', text: 'اطلاعات واحدها و مسئولان پس از تأیید سازمان منتشر می‌شود.', action: 'مشاهده واحدها', href: '#/deputies' },
   { icon: UserRound, eyebrow: 'همراه جامعه پزشکی', title: 'ثبت‌نام پزشکان', text: 'درخواست ثبت پروفایل حرفه‌ای برای بررسی مدارک ارسال کنید.', action: 'ثبت‌نام پزشک', href: '#/doctor-register' },
@@ -65,8 +65,8 @@ function Header() {
     ['خدمات سازمان', '#services'],
     ['راهنمای سامانه‌ها', '#/service-guide'],
     ['اخبار', '#news', true],
+    ['هیئت‌مدیره', '#/board'],
     ['ساختار سازمان', '#/deputies'],
-    ['پرسنل سازمان', '#/personnel'],
     ['تعرفه‌ها', '#/tariffs'],
     ['شکایات مردمی', '#/complaints'],
   ];
@@ -348,7 +348,7 @@ function Footer({ settings, settingsStatus }) {
   return <footer className="footer">
     <div className="container footer-main">
       <div className="footer-brand"><Logo /></div>
-      <div className="footer-links"><b>دسترسی سریع</b><a href="#services">خدمات سازمان</a><a href="#/service-guide">راهنمای خدمات و سامانه‌ها</a><a href="https://www.irimc.org/registration" target="_blank" rel="noreferrer">ثبت‌نام رسمی اعضا</a><a href="#/personnel">پرسنل سازمان</a><a href="#/deputies">ساختار سازمان و هیئت‌مدیره</a><a href="#/complaints">ثبت شکایات مردمی</a><a href="#/advertising">درخواست بررسی تبلیغات داخلی</a></div>
+      <div className="footer-links"><b>دسترسی سریع</b><a href="#services">خدمات سازمان</a><a href="#/service-guide">راهنمای خدمات و سامانه‌ها</a><a href="https://www.irimc.org/registration" target="_blank" rel="noreferrer">ثبت‌نام رسمی اعضا</a><a href="#/board">هیئت‌مدیره</a><a href="#/deputies">ساختار سازمان</a><a href="#/complaints">ثبت شکایات مردمی</a><a href="#/advertising">درخواست بررسی تبلیغات داخلی</a></div>
       <div className="footer-links"><b>ساختار و سامانه‌ها</b><a href="#/deputies">واحدها و شرح وظایف</a><a href="#/tariffs">تعرفه‌های خدمات</a><a href="#/member-welfare">حمایت و رفاه اعضا</a><a href="https://desktop.irimc.org/" target="_blank" rel="noreferrer">پرتال اعضا</a><a href="https://searchdoctor.irimc.org/" target="_blank" rel="noreferrer">جست‌وجوی کشوری پزشک</a><a href="https://parvaneh.irimc.org/" target="_blank" rel="noreferrer">سامانه پروانه مطب</a></div>
       <div className="footer-contact"><b>راه‌های ارتباطی</b><p>نشانی: {displayPublicSetting(settings, settingsStatus, 'officialAddress')}</p><p>تلفن: {displayPublicSetting(settings, settingsStatus, 'officialPhone')}</p><p>ساعات پاسخ‌گویی: {displayPublicSetting(settings, settingsStatus, 'workingHours')}</p></div>
     </div>
