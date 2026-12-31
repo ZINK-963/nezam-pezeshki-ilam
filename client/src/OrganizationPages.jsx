@@ -2,9 +2,9 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  ArrowLeft, ArrowUpLeft, BadgeCheck, BriefcaseBusiness, Check, ChevronRight,
-  FileText, GraduationCap, HeartPulse, IdCard, Phone, ShieldCheck, Upload,
-  UserRound, X,
+  ArrowLeft, ArrowUpLeft, BadgeCheck, BookOpen, BriefcaseBusiness, Check, ChevronRight,
+  ExternalLink, FileCheck2, FileText, GraduationCap, HeartHandshake, IdCard, Megaphone,
+  Phone, Scale, Search, ShieldCheck, Upload, UserRound, X,
 } from 'lucide-react';
 
 const visitTariffs = [
@@ -34,6 +34,39 @@ const tariffSources = [
   { title: 'سقف تعرفه پرستاری در منزل · سقف استانی و توضیحات', image: asset('/images/tariff-nursing-ceiling-1.jpg'), detail: 'ردیف‌های پایانی جدول، سقف استانی و توضیحات اجرایی سند ارسالی.' },
 ];
 
+const officialServices = [
+  { audience: 'اعضا', icon: UserRound, title: 'ثبت‌نام و دریافت شماره نظام پزشکی', text: 'شرایط، مدارک و پیوند ثبت‌نام رسمی اعضای واجد شرایط.', href: 'https://www.irimc.org/registration' },
+  { audience: 'اعضا', icon: BadgeCheck, title: 'پرتال فردی اعضا', text: 'ورود به خدمات عضو، از جمله درخواست گواهی حسن انجام کار.', href: 'https://desktop.irimc.org/' },
+  { audience: 'اعضا', icon: FileCheck2, title: 'پروانه مطب', text: 'درخواست و پیگیری صدور یا تمدید پروانه از سامانه رسمی.', href: 'https://parvaneh.irimc.org/' },
+  { audience: 'اعضا', icon: BookOpen, title: 'آموزش مداوم', text: 'دسترسی به سامانه کشوری دوره‌ها و بازآموزی.', href: 'https://learn.irimc.org/' },
+  { audience: 'اعضا و مردم', icon: Search, title: 'جست‌وجوی کشوری پزشک', text: 'جست‌وجوی اعضا در پایگاه مرکزی نظام پزشکی؛ مستقل از فهرست محلی سایت ایلام.', href: 'https://membersearch.irimc.org/' },
+  { audience: 'نهادها', icon: FileCheck2, title: 'استعلام اصالت اسناد', text: 'استعلام سند با کد یا QR مندرج در مدرک.', href: 'https://verify.irimc.org/' },
+  { audience: 'عموم', icon: Scale, title: 'قوانین و ضوابط حرفه‌ای', text: 'دسترسی به آیین‌نامه‌ها و راهنمای رسمی تابلو، مهر، سرنسخه و کارت ویزیت.', href: 'https://www.irimc.org/rulesregulation' },
+  { audience: 'عموم', icon: Megaphone, title: 'راهنمای مجوز تبلیغات پزشکی', text: 'مطالعه ضوابط و مسیر رسمی اعلام‌شده در درگاه مرکزی؛ این پیوند راهنماست، نه تضمین صدور مجوز.', href: 'https://www.irimc.org/requestpermission' },
+  { audience: 'عموم', icon: ShieldCheck, title: 'راهنمای ثبت شکایت رسمی', text: 'شرایط و مسیر رسمی رسیدگی را پیش از ارسال شکایت مطالعه کنید.', href: 'https://www.irimc.org/complaint' },
+  { audience: 'عموم', icon: Search, title: 'آمار رسمی سازمان', text: 'مشاهده آمار منتشرشده در سامانه مرکزی؛ ارقام ممکن است به‌روزرسانی شوند.', href: 'https://stats.irimc.org/' },
+];
+
+const officialBoardRoster = [
+  ['دکتر علیرضا رضایی', 'ریاست سازمان نظام پزشکی'],
+  ['دکتر محمد جمالوندی', 'عضو هیئت‌مدیره'],
+  ['دکتر حبیب عسگری', 'عضو هیئت‌مدیره'],
+  ['دکتر سجاد وهابی‌پور', 'دادیار سازمان'],
+  ['دکتر سجاد حاتمی', 'ریاست هیئت تجدیدنظر انتظامی سازمان'],
+  ['دکتر مجید احمدفر', 'عضو هیئت‌مدیره'],
+  ['دکتر سعید شفیعیان', 'عضو هیئت‌مدیره'],
+  ['دکتر آرا اخسروی', 'عضو هیئت‌مدیره'],
+  ['دکتر الهه بهادری', 'مسئول روابط عمومی سازمان'],
+  ['دکتر حمدالله قاسمی‌نصاری', 'دادستان نظام پزشکی ایلام'],
+  ['دکتر مهتاب قاسمیاری', 'نماینده کمیسیون غذا و دارو'],
+  ['دکتر محمد صالحی عره‌دشت', 'معاونت نظارت و برنامه‌ریزی و آموزشی'],
+  ['دکتر حسین شاطری', 'مسئول راه‌اندازی سایت سازمان'],
+  ['دکتر فاطمه میرزا ارجانی', 'ریاست هیئت بدوی انتظامی سازمان'],
+  ['دکتر لیلا مهر افشان', 'عضو هیئت‌مدیره'],
+  ['خانم بتول هوری', 'معاونت مالی و رفاهی سازمان'],
+  ['خانم فریبا رستمی', 'دبیر هیئت‌مدیره سازمان'],
+];
+
 function PageShell({ eyebrow, title, text, children }) {
   return <main className="org-page">
     <div className="container">
@@ -52,37 +85,47 @@ function ArrowRightIcon() {
   return <ChevronRight size={16} />;
 }
 
-function BoardPage() {
-  const [members, setMembers] = useState([]);
-  const [loadState, setLoadState] = useState('loading');
+function BoardRoster() {
+  const [additionalMembers, setAdditionalMembers] = useState([]);
+  const [loadError, setLoadError] = useState(false);
   useEffect(() => {
     let active = true;
     async function loadMembers() {
       try {
         const response = await fetch('/api/organization/board');
-        if (!response.ok) throw new Error('فهرست اعضا در دسترس نیست.');
+        if (!response.ok) throw new Error('فهرست تکمیلی هیئت‌مدیره در دسترس نیست.');
         const data = await response.json();
         if (!active) return;
-        const activeMembers = Array.isArray(data.members) ? data.members : [];
-        setMembers(activeMembers);
-        setLoadState(activeMembers.length ? 'ready' : 'empty');
+        const additions = Array.isArray(data.members) ? data.members.filter((member) => (
+          !officialBoardRoster.some(([name]) => name === member.name?.trim())
+        )) : [];
+        setAdditionalMembers(additions);
       } catch {
-        if (active) setLoadState('unavailable');
+        if (active) setLoadError(true);
       }
     }
     loadMembers();
     return () => { active = false; };
   }, []);
-  return <PageShell eyebrow="ارکان سازمان" title="هیئت‌مدیره نظام پزشکی ایلام" text="فهرست اعضایی که برای انتشار در سامانه ثبت شده‌اند.">
-    {loadState === 'loading' && <div className="content-empty" role="status">در حال دریافت فهرست رسمی اعضا…</div>}
-    {loadState === 'unavailable' && <div className="content-empty" role="status"><ShieldCheck size={26} /><div><h3>فهرست اعضا موقتاً در دسترس نیست</h3><p>لطفاً بعداً دوباره تلاش کنید یا اطلاعات را از مرجع رسمی استعلام کنید.</p></div></div>}
-    {loadState === 'empty' && <div className="content-empty" role="status"><ShieldCheck size={26} /><div><h3>فهرست رسمی هنوز منتشر نشده است</h3><p>پس از تأیید اطلاعات سازمان، نام و سوابق اعضا در این بخش نمایش داده می‌شود.</p></div></div>}
-    {loadState === 'ready' && <div className="people-grid">
-      {members.map((member, index) => <motion.article className="person-card glass-card" key={member._id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .04 }}>
-        {member.photoUrl ? <img src={member.photoUrl} alt={`تصویر ${member.name}`} loading="lazy" /> : <span className="person-avatar" aria-hidden="true"><UserRound size={36} /></span>}
-        <div className="person-copy"><span className="person-role">{member.role}</span><h2>{member.name}</h2>{member.education && <p><GraduationCap size={15} />{member.education}</p>}<a className="button person-button" href={`#/board/${member._id}`}>مشاهده سوابق <ArrowLeft size={15} /></a></div>
-      </motion.article>)}
-    </div>}
+  const rows = [
+    ...officialBoardRoster,
+    ...additionalMembers.map((member) => [member.name, member.role]),
+  ];
+  return <section className="board-roster" aria-labelledby="board-roster-title">
+    <div className="section-heading"><div><span className="section-tag">ارکان سازمان</span><h2 id="board-roster-title">اعضای هیئت‌مدیره</h2><p>اسامی و مسئولیت‌ها مطابق فهرست ارسالی سازمان.</p></div></div>
+    {loadError && <p className="board-roster-status" role="status">فهرست ارسالی سازمان نمایش داده می‌شود؛ دریافت اطلاعات تکمیلی سامانه ممکن نشد.</p>}
+    <div className="board-roster-scroll">
+      <table className="board-roster-table">
+        <thead><tr><th scope="col">ردیف</th><th scope="col">نام و نام خانوادگی</th><th scope="col">سمت در سازمان</th></tr></thead>
+        <tbody>{rows.map(([name, role], index) => <tr key={`${name}-${role}`}><td>{(index + 1).toLocaleString('fa-IR')}</td><th scope="row">{name}</th><td>{role}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>;
+}
+
+function PersonnelPage() {
+  return <PageShell eyebrow="اطلاعات سازمان" title="پرسنل سازمان" text="این فهرست برای کارکنان سازمان است و با فهرست اعضای جامعه پزشکی تفاوت دارد.">
+    <div className="content-empty" role="status"><BriefcaseBusiness size={26} /><div><h2>فهرست پرسنل هنوز منتشر نشده است</h2><p>اسامی کارکنان پس از دریافت و تأیید اطلاعات رسمی در این بخش قرار می‌گیرد.</p></div></div>
   </PageShell>;
 }
 
@@ -116,7 +159,7 @@ function BoardProfile({ slug }) {
   return <PageShell eyebrow="سوابق و اطلاعات" title={member.name} text="صفحه اختصاصی عضو هیئت‌مدیره">
     <article className="profile-panel glass-card">
       {member.photoUrl ? <img src={member.photoUrl} alt={`تصویر ${member.name}`} /> : <span className="profile-avatar" aria-hidden="true"><UserRound size={64} /></span>}
-      <div><span className="person-role">{member.role}</span><h2>{member.name}</h2>{member.education && <p><GraduationCap size={16} />{member.education}</p>}{member.biography && <p><BriefcaseBusiness size={16} />{member.biography}</p>}{(member.termStart || member.termEnd) && <p><BadgeCheck size={16} />دورهٔ مسئولیت: {member.termStart ? new Date(member.termStart).toLocaleDateString('fa-IR') : '—'} تا {member.termEnd ? new Date(member.termEnd).toLocaleDateString('fa-IR') : '—'}</p>}<a className="button person-button" href="#/board"><ArrowLeft size={15} /> بازگشت به هیئت‌مدیره</a></div>
+      <div><span className="person-role">{member.role}</span><h2>{member.name}</h2>{member.education && <p><GraduationCap size={16} />{member.education}</p>}{member.biography && <p><BriefcaseBusiness size={16} />{member.biography}</p>}{(member.termStart || member.termEnd) && <p><BadgeCheck size={16} />دورهٔ مسئولیت: {member.termStart ? new Date(member.termStart).toLocaleDateString('fa-IR') : '—'} تا {member.termEnd ? new Date(member.termEnd).toLocaleDateString('fa-IR') : '—'}</p>}<a className="button person-button" href="#/deputies"><ArrowLeft size={15} /> بازگشت به ساختار سازمان</a></div>
     </article>
   </PageShell>;
 }
@@ -142,7 +185,8 @@ function DeputiesPage() {
     loadUnits();
     return () => { active = false; };
   }, []);
-  return <PageShell eyebrow="ساختار اجرایی" title="واحدهای سازمان" text="اطلاعات ساختار اجرایی فقط پس از تأیید رسمی منتشر می‌شود.">
+  return <PageShell eyebrow="ساختار سازمان" title="ساختار سازمان و هیئت‌مدیره" text="فهرست هیئت‌مدیره و واحدهای اجرایی سازمان را در این صفحه ببینید.">
+    <BoardRoster />
     {loadState === 'loading' && <div className="content-empty" role="status">در حال دریافت ساختار رسمی سازمان…</div>}
     {loadState === 'unavailable' && <div className="content-empty" role="status"><BriefcaseBusiness size={26} /><div><h3>ساختار سازمان موقتاً در دسترس نیست</h3><p>لطفاً بعداً دوباره تلاش کنید.</p></div></div>}
     {loadState === 'empty' && <div className="content-empty" role="status"><BriefcaseBusiness size={26} /><div><h3>اطلاعات ساختار هنوز منتشر نشده است</h3><p>واحدها و مسئولان پس از تأیید سازمان در این بخش نمایش داده می‌شوند.</p></div></div>}
@@ -194,7 +238,7 @@ function TariffsPage() {
   const maxAmount = visitTariffs[visitTariffs.length - 1][1];
   return <PageShell eyebrow="تعرفه‌های مصوب ۱۴۰۵" title="تعرفه خدمات پزشکی" text="مبالغ زیر بر اساس تصاویر ارسالی و به ریال درج شده‌اند؛ پیش از استفاده اجرایی، اصل ابلاغیه و شرایط بیمه را بررسی کنید.">
     <section className="tariff-chart glass-card" aria-labelledby="visit-chart-title">
-      <div className="tariff-heading"><span className="tariff-icon"><HeartPulse size={22} /></span><div><h2 id="visit-chart-title">ویزیت بخش خصوصی · سال ۱۴۰۵</h2><p>مقایسه مبلغ آزاد و مبلغ بیمه در ابلاغیه ارسالی</p></div><span className="rial-badge">ریال</span></div>
+      <div className="tariff-heading"><span className="tariff-icon"><FileText size={22} /></span><div><h2 id="visit-chart-title">ویزیت بخش خصوصی · سال ۱۴۰۵</h2><p>مقایسه مبلغ آزاد و مبلغ بیمه در ابلاغیه ارسالی</p></div><span className="rial-badge">ریال</span></div>
       <div className="chart-legend"><span><i className="free-key" /> مبلغ آزاد</span><span><i className="insurance-key" /> مبلغ بیمه</span></div>
       <div className="tariff-bars">{visitTariffs.map(([name, free, insurance]) => <div className="tariff-row" key={name}>
         <div className="tariff-label"><b>{name}</b><span>آزاد: {free.toLocaleString('fa-IR')} · بیمه: {insurance.toLocaleString('fa-IR')}</span></div>
@@ -208,7 +252,29 @@ function TariffsPage() {
         <img src={source.image} alt={source.title} loading="lazy" /><div><h3>{source.title}</h3><p>{source.detail}</p><span>مشاهده تصویر کامل <ArrowUpLeft size={15} /></span></div>
       </a>)}</div>
     </section>
-    <p className="content-disclaimer"><FileText size={17} /> تعرفه‌های دندان‌پزشکی و پرستاری از روی اصل تصاویر قابل بررسی‌اند؛ اعداد جدول مقایسه فقط برای ویزیت درج شده‌اند تا از خطای خوانش اسکن جلوگیری شود.</p>
+    <p className="content-disclaimer"><FileText size={17} /> تعرفه‌های دندان‌پزشکی و پرستاری از روی اصل تصاویر قابل بررسی‌اند؛ اعداد جدول مقایسه فقط برای ویزیت درج شده‌اند تا از خطای خوانش اسکن جلوگیری شود. پیش از هر تصمیم اجرایی، آخرین ابلاغیه و شرایط بیمه را از <a href="https://www.irimc.org/" target="_blank" rel="noreferrer">درگاه مرکزی نظام پزشکی</a> بررسی کنید.</p>
+  </PageShell>;
+}
+
+function ServiceGuidePage() {
+  const audiences = ['اعضا', 'اعضا و مردم', 'نهادها', 'عموم'];
+  return <PageShell eyebrow="راهنمای خدمات" title="سامانه‌های رسمی و خدمات محلی" text="مسیرهای کشوریِ زیر از درگاه‌های رسمی سازمان پیوند داده شده‌اند. درخواست‌های محلی سایت ایلام جداگانه مشخص شده‌اند و جایگزین سامانه‌های رسمی نیستند.">
+    <div className="service-guide-groups">
+      {audiences.map((audience) => <section className="service-guide-group" key={audience}>
+        <h2>{audience === 'اعضا و مردم' ? 'خدمات اعضا و شهروندان' : audience === 'عموم' ? 'خدمات عمومی و راهنماها' : audience === 'نهادها' ? 'استعلام برای نهادها' : 'خدمات اعضای نظام پزشکی'}</h2>
+        <div className="service-guide-grid">{officialServices.filter((service) => service.audience === audience).map(({ icon: Icon, title, text, href }) => <a className="service-guide-card glass-card" href={href} target="_blank" rel="noreferrer" key={title}>
+          <span className="service-guide-icon"><Icon size={22} /></span><span className="service-guide-audience">{audience}</span><h3>{title}</h3><p>{text}</p><span className="service-guide-link">رفتن به درگاه رسمی <ExternalLink size={15} /></span>
+        </a>)}</div>
+      </section>)}
+      <section className="service-guide-group">
+        <h2>درخواست‌های محلی سایت ایلام</h2>
+        <div className="service-guide-grid">
+          <a className="service-guide-card glass-card" href="#/doctor-register"><span className="service-guide-icon"><UserRound size={22} /></span><span className="service-guide-audience">پروفایل محلی</span><h3>درخواست ثبت پروفایل پزشک</h3><p>برای اعضایی که شماره نظام پزشکی دارند؛ پس از بررسی سازمان، امکان نمایش در فهرست محلی فراهم می‌شود. برای عضویت یا دریافت شماره، از مسیر رسمی بالاتر استفاده کنید.</p><span className="service-guide-link">ثبت درخواست محلی <ArrowLeft size={15} /></span></a>
+          <a className="service-guide-card glass-card" href="#/complaints"><span className="service-guide-icon"><ShieldCheck size={22} /></span><span className="service-guide-audience">درخواست اولیه</span><h3>ثبت و پیگیری محلی</h3><p>برای درخواست اولیه به سایت ایلام؛ شکایت رسمی و انتظامی باید مطابق راهنمای مرجع رسمی ثبت شود.</p><span className="service-guide-link">ثبت درخواست محلی <ArrowLeft size={15} /></span></a>
+          <a className="service-guide-card glass-card" href="#/advertising"><span className="service-guide-icon"><Megaphone size={22} /></span><span className="service-guide-audience">بررسی داخلی</span><h3>درخواست تبلیغات پزشکی</h3><p>فرم محلی برای دریافت درخواست و پیگیری داخلی است و به‌تنهایی مجوز تبلیغات صادر نمی‌کند.</p><span className="service-guide-link">ثبت درخواست محلی <ArrowLeft size={15} /></span></a>
+        </div>
+      </section>
+    </div>
   </PageShell>;
 }
 
@@ -262,7 +328,8 @@ function DoctorRegistrationPage() {
     finally { setBusy(false); }
   }
 
-  return <PageShell eyebrow="پرتال اعضا" title="ثبت‌نام پزشک" text="مشخصات حرفه‌ای خود را وارد کنید؛ نمایش عمومی پس از بررسی عضویت و پروانه انجام می‌شود.">
+  return <PageShell eyebrow="فهرست محلی پزشکان" title="درخواست ثبت پروفایل پزشک" text="این فرم برای ثبت پروفایل در فهرست محلی سایت ایلام است و جایگزین ثبت‌نام یا دریافت شماره نظام پزشکی نیست. برای ثبت‌نام رسمی از درگاه مرکزی اقدام کنید.">
+    <a className="official-registration-link" href="https://www.irimc.org/registration" target="_blank" rel="noreferrer">رفتن به راهنمای ثبت‌نام رسمی نظام پزشکی <ExternalLink size={16} /></a>
     <div className="registration-layout">
       <form className="registration-form glass-card" onSubmit={step === 'details' ? requestCode : finishRegistration}>
         <div className="registration-progress"><span className={step !== 'details' ? 'current' : 'active'}>۱. مشخصات</span><i /><span className={step !== 'details' ? 'active' : ''}>۲. تأیید شماره</span></div>
@@ -284,8 +351,19 @@ function DoctorRegistrationPage() {
         </>}
         {message && step !== 'done' && <p className={error ? 'form-status form-error' : 'form-status'} role="status">{message}</p>}
       </form>
-      <aside className="registration-aside glass-card"><span className="aside-icon"><IdCard size={24} /></span><h2>شرایط بررسی درخواست</h2><ul><li><Check size={15} />شماره همراه با رمز یکبارمصرف تأیید می‌شود.</li><li><Check size={15} />شماره نظام پزشکی و پروانه بررسی خواهد شد.</li><li><Check size={15} />اطلاعات تا زمان تأیید سازمان در جست‌وجوی عمومی نمایش داده نمی‌شود.</li></ul><p>در صورت نیاز به راهنمایی، از <a href="#contact">بخش تماس با ما</a> استفاده کنید.</p></aside>
+      <aside className="registration-aside glass-card"><span className="aside-icon"><IdCard size={24} /></span><h2>شرایط بررسی درخواست</h2><ul><li><Check size={15} />شماره همراه با رمز یکبارمصرف تأیید می‌شود.</li><li><Check size={15} />اطلاعات عضویت و پروانه باید توسط سازمان بررسی شود.</li><li><Check size={15} />کد پیامکی به‌تنهایی هویت یا مالکیت شماره نظام پزشکی را تأیید نمی‌کند.</li><li><Check size={15} />پروفایل تا پایان بررسی در جست‌وجوی عمومی نمایش داده نمی‌شود.</li></ul><p>برای راهنمایی محلی از <a href="#contact">بخش تماس با ما</a> استفاده کنید.</p></aside>
     </div>
+  </PageShell>;
+}
+
+function MemberWelfarePage() {
+  return <PageShell eyebrow="خدمات اعضا" title="حمایت و رفاه اعضا" text="اطلاعات تسهیلات و خدمات رفاهی ویژه اعضای سازمان را از مسیر رسمی پیگیری کنید.">
+    <section className="member-welfare-card glass-card">
+      <span className="service-guide-icon"><HeartHandshake size={28} /></span>
+      <div><h2>درگاه خدمات اعضا</h2><p>جزئیات برنامه‌های حمایتی، شرایط استفاده و اطلاعیه‌های مرتبط باید از سوی سازمان تأیید و اعلام شود. برای مشاهده اطلاعات به‌روز به پرتال اعضا مراجعه کنید.</p>
+        <a className="button button-primary" href="https://desktop.irimc.org/" target="_blank" rel="noreferrer">ورود به پرتال اعضا <ExternalLink size={16} /></a>
+      </div>
+    </section>
   </PageShell>;
 }
 
@@ -316,10 +394,10 @@ function ComplaintPage() {
     }
   }
 
-  return <PageShell eyebrow="ثبت و پیگیری" title="سامانه ثبت شکایات مردمی" text="این فرم برای ثبت اولیه و پیگیری سازمانی طراحی شده است و جایگزین فرآیند رسمی قانونی و انتظامی نیست.">
-    <div className="service-tab-list" role="tablist">
-      <button type="button" className={mode === 'submit' ? 'active' : ''} onClick={() => setMode('submit')}>ثبت شکایت</button>
-      <button type="button" className={mode === 'track' ? 'active' : ''} onClick={() => setMode('track')}>پیگیری شکایت</button>
+  return <PageShell eyebrow="ثبت و پیگیری" title="ثبت و پیگیری شکایات مردمی" text="این فرم برای ثبت اولیه و پیگیری شکایت‌های مردمی از خدمات و امور حرفه‌ای است و جایگزین فرآیند رسمی قانونی و انتظامی نیست.">
+    <div className="service-tab-list" role="tablist" aria-label="عملیات شکایت">
+      <button type="button" role="tab" aria-selected={mode === 'submit'} className={mode === 'submit' ? 'active' : ''} onClick={() => setMode('submit')}>ثبت شکایت</button>
+      <button type="button" role="tab" aria-selected={mode === 'track'} className={mode === 'track' ? 'active' : ''} onClick={() => setMode('track')}>پیگیری شکایت</button>
     </div>
     {mode === 'submit' ? <form className="registration-layout" onSubmit={submit}>
       <div className="registration-form glass-card">
@@ -345,7 +423,7 @@ function ComplaintPage() {
         {status.message && <p className={status.error ? 'form-status form-error' : 'form-status'}>{status.message}</p>}
         <button className="button button-primary form-submit" disabled={status.loading}>{status.loading ? 'در حال ثبت…' : 'ثبت شکایت'} <ArrowLeft size={16} /></button>
       </div>
-      <aside className="registration-aside glass-card"><span className="aside-icon"><ShieldCheck size={24} /></span><h2>حفظ حریم خصوصی</h2><ul><li><Check size={15} />مدارک فقط برای افراد مجاز قابل دسترس است.</li><li><Check size={15} />پیگیری با کد رهگیری و شماره همراه انجام می‌شود.</li><li><Check size={15} />اطلاعات داخلی دیگران در پاسخ عمومی نمایش داده نمی‌شود.</li></ul></aside>
+      <aside className="registration-aside glass-card"><span className="aside-icon"><ShieldCheck size={24} /></span><h2>حفظ حریم خصوصی و مسیر رسمی</h2><ul><li><Check size={15} />مدارک فقط برای افراد مجاز قابل دسترس است.</li><li><Check size={15} />پیگیری این فرم با کد رهگیری و شماره همراه انجام می‌شود.</li><li><Check size={15} />این فرم جایگزین شکایت رسمی یا انتظامی نیست.</li></ul><a href="https://www.irimc.org/complaint" target="_blank" rel="noreferrer">مطالعه راهنمای شکایت رسمی <ExternalLink size={14} /></a></aside>
     </form> : <form className="registration-layout" onSubmit={async (event) => {
       event.preventDefault();
       setStatus({ loading: true, message: '', error: false });
@@ -441,12 +519,12 @@ function AdvertisingPage() {
     setStatus({ loading: false, message: '', error: false });
   }
 
-  return <PageShell eyebrow="تبلیغات پزشکی" title="درخواست مجوز تبلیغات" text="این صفحه درخواست داخلی بررسی را ثبت می‌کند و مجوز رسمی صادر نمی‌کند. برای ثبت یا پیگیری رسمی مجوز، از سامانه سیتا استفاده کنید.">
+  return <PageShell eyebrow="تبلیغات پزشکی" title="درخواست بررسی داخلی تبلیغات" text="این صفحه درخواست داخلی بررسی را ثبت می‌کند و مجوز رسمی صادر نمی‌کند. ضوابط و مسیر اعلام‌شده از سوی سازمان مرکزی را در راهنمای رسمی بخوانید.">
     <div className="advertising-workflow">
-      <div className="service-tab-list" role="group" aria-label="عملیات درخواست تبلیغات">
-        <button type="button" className={mode === 'submit' ? 'active' : ''} aria-pressed={mode === 'submit'} onClick={() => changeMode('submit')}>ثبت درخواست بررسی</button>
-        <button type="button" className={mode === 'track' ? 'active' : ''} aria-pressed={mode === 'track'} onClick={() => changeMode('track')}>پیگیری درخواست داخلی</button>
-        <a href="https://sita.irimc.org/" target="_blank" rel="noreferrer">ورود به سامانه سیتا <ArrowUpLeft size={15} /></a>
+      <div className="service-tab-list" role="tablist" aria-label="عملیات درخواست تبلیغات">
+        <button type="button" role="tab" aria-selected={mode === 'submit'} className={mode === 'submit' ? 'active' : ''} onClick={() => changeMode('submit')}>ثبت درخواست بررسی</button>
+        <button type="button" role="tab" aria-selected={mode === 'track'} className={mode === 'track' ? 'active' : ''} onClick={() => changeMode('track')}>پیگیری درخواست داخلی</button>
+        <a href="https://www.irimc.org/requestpermission" target="_blank" rel="noreferrer">راهنمای رسمی تبلیغات <ArrowUpLeft size={15} /></a>
       </div>
       {mode === 'submit' ? <form className="registration-layout" onSubmit={submit}>
         <div className="registration-form glass-card">
@@ -466,7 +544,7 @@ function AdvertisingPage() {
           {status.message && <p className={status.error ? 'form-status form-error' : 'form-status'} role={status.error ? 'alert' : 'status'}>{status.message}</p>}
           <button className="button button-primary form-submit" disabled={status.loading}>{status.loading ? 'در حال ثبت…' : 'ثبت درخواست بررسی'} <ArrowLeft size={16} /></button>
         </div>
-        <aside className="registration-aside advertising-aside glass-card"><span className="aside-icon"><ShieldCheck size={24} /></span><h2>مسیر رسمی صدور مجوز</h2><p>فرم این سایت فقط یک درخواست داخلی برای بررسی است. تأیید یا صدور مجوز تبلیغات از طریق این سامانه انجام نمی‌شود.</p><ul><li><Check size={15} />برای درخواست رسمی به سیتا مراجعه کنید.</li><li><Check size={15} />برای پیگیری این فرم، کد داخلی و شماره همراه لازم است.</li><li><Check size={15} />مدارک محرمانه یا اطلاعات پزشکی افراد را پیوست نکنید.</li></ul><a className="button button-primary" href="https://sita.irimc.org/" target="_blank" rel="noreferrer">رفتن به سامانه سیتا <ArrowUpLeft size={15} /></a></aside>
+        <aside className="registration-aside advertising-aside glass-card"><span className="aside-icon"><ShieldCheck size={24} /></span><h2>راهنمای مرجع رسمی</h2><p>فرم این سایت فقط برای پیگیری داخلی است. این صفحه مجوز صادر نمی‌کند و وضعیت درخواست رسمی را نشان نمی‌دهد.</p><ul><li><Check size={15} />پیش از اقدام، ضوابط را در درگاه مرکزی بخوانید.</li><li><Check size={15} />برای پیگیری این فرم، کد داخلی و شماره همراه لازم است.</li><li><Check size={15} />مدارک محرمانه یا اطلاعات پزشکی افراد را پیوست نکنید.</li></ul><a className="button button-primary" href="https://www.irimc.org/requestpermission" target="_blank" rel="noreferrer">مطالعه راهنمای رسمی <ArrowUpLeft size={15} /></a></aside>
       </form> : <form className="registration-layout" onSubmit={track}>
         <div className="registration-form glass-card">
           <label>کد رهگیری داخلی<input required pattern="AD-[A-Z0-9]{10}" maxLength="13" autoCapitalize="characters" value={tracking.ticketId} onChange={(event) => setTracking((current) => ({ ...current, ticketId: event.target.value.toUpperCase() }))} placeholder="AD-XXXXXXXXXX" /></label>
@@ -475,14 +553,14 @@ function AdvertisingPage() {
           {status.message && <p className={status.error ? 'form-status form-error' : 'form-status'} role={status.error ? 'alert' : 'status'}>{status.message}</p>}
           {tracked && <div className="complaint-result"><h2>{tracked.advertisementType}</h2><p>کد رهگیری داخلی: <b>{tracked.ticketId}</b></p><p>رسانه: <b>{tracked.mediaPlatform}</b></p><p>وضعیت درخواست: <b>{tracked.status}</b></p><p>{tracked.notice}</p>{tracked.statusHistory?.length > 0 && <div className="complaint-timeline">{tracked.statusHistory.map((item, index) => <div key={`${item.status}-${index}`}><b>{item.status}</b>{item.publicDescription && <span>{item.publicDescription}</span>}<small>{item.changedAt ? new Date(item.changedAt).toLocaleString('fa-IR') : ''}</small></div>)}</div>}</div>}
         </div>
-        <aside className="registration-aside advertising-aside glass-card"><span className="aside-icon"><ShieldCheck size={24} /></span><h2>پیگیری از مرجع رسمی</h2><p>این کد فقط وضعیت درخواست داخلی را نشان می‌دهد و جایگزین کد یا وضعیت پرونده در سامانه سیتا نیست.</p><a className="button button-primary" href="https://sita.irimc.org/" target="_blank" rel="noreferrer">پیگیری در سامانه سیتا <ArrowUpLeft size={15} /></a></aside>
+        <aside className="registration-aside advertising-aside glass-card"><span className="aside-icon"><ShieldCheck size={24} /></span><h2>درخواست داخلی سایت</h2><p>کد این صفحه فقط وضعیت درخواست داخلی را نشان می‌دهد و شناسه یا وضعیت پروندهٔ مرجع رسمی نیست.</p><a className="button button-primary" href="https://www.irimc.org/requestpermission" target="_blank" rel="noreferrer">مشاهده راهنمای رسمی <ArrowUpLeft size={15} /></a></aside>
       </form>}
     </div>
   </PageShell>;
 }
 
 function NotFound() {
-  return <PageShell eyebrow="صفحه پیدا نشد" title="این صفحه در دسترس نیست"><a className="button person-button" href="#/board">بازگشت به هیئت‌مدیره <ArrowLeft size={15} /></a></PageShell>;
+  return <PageShell eyebrow="صفحه پیدا نشد" title="این صفحه در دسترس نیست"><a className="button person-button" href="#/deputies">بازگشت به ساختار سازمان <ArrowLeft size={15} /></a></PageShell>;
 }
 
 export default function OrganizationPage({ path }) {
@@ -494,10 +572,13 @@ export default function OrganizationPage({ path }) {
     return <NotFound />;
   }
   if (root === 'board' && slug) return <BoardProfile slug={slug} />;
-  if (root === 'board') return <BoardPage />;
+  if (root === 'board') return <DeputiesPage />;
+  if (root === 'personnel') return <PersonnelPage />;
   if (root === 'deputies' && slug) return <DeputyProfile slug={slug} />;
   if (root === 'deputies') return <DeputiesPage />;
   if (root === 'tariffs') return <TariffsPage />;
+  if (root === 'service-guide') return <ServiceGuidePage />;
+  if (root === 'member-welfare') return <MemberWelfarePage />;
   if (root === 'doctor-register') return <DoctorRegistrationPage />;
   if (root === 'complaints') return <ComplaintPage />;
   if (root === 'advertising') return <AdvertisingPage />;

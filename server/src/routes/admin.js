@@ -11,7 +11,7 @@ import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
 
-router.get('/dashboard', requireAuth(['*']), async (_req, res, next) => {
+router.get('/dashboard', requireAuth(['admin.manage']), async (_req, res, next) => {
   try {
     const [
       complaintTotal,
@@ -43,7 +43,7 @@ router.get('/dashboard', requireAuth(['*']), async (_req, res, next) => {
   }
 });
 
-router.get('/audit', requireAuth(['*']), async (req, res, next) => {
+router.get('/audit', requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.min(100, Math.max(10, Number(req.query.limit) || 30));
@@ -57,7 +57,7 @@ router.get('/audit', requireAuth(['*']), async (req, res, next) => {
   }
 });
 
-router.get('/organization', requireAuth(['*']), async (_req, res, next) => {
+router.get('/organization', requireAuth(['admin.manage']), async (_req, res, next) => {
   try {
     const [board, units] = await Promise.all([
       BoardMember.find().sort({ order: 1, name: 1 }).lean(),
@@ -69,7 +69,7 @@ router.get('/organization', requireAuth(['*']), async (_req, res, next) => {
   }
 });
 
-router.get('/users', requireAuth(['*']), async (_req, res, next) => {
+router.get('/users', requireAuth(['admin.manage']), async (_req, res, next) => {
   try {
     const users = await User.find().select('name email role active createdAt').sort({ createdAt: -1 }).lean();
     res.json({ users });
@@ -78,7 +78,7 @@ router.get('/users', requireAuth(['*']), async (_req, res, next) => {
   }
 });
 
-router.post('/users', requireAuth(['*']), async (req, res, next) => {
+router.post('/users', requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const allowedRoles = ['member', 'staff', 'organization_admin', 'super_admin', 'admin'];
     const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
@@ -103,7 +103,7 @@ router.post('/users', requireAuth(['*']), async (req, res, next) => {
   }
 });
 
-router.patch('/users/:id/role', requireAuth(['*']), async (req, res, next) => {
+router.patch('/users/:id/role', requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const allowedRoles = ['member', 'staff', 'organization_admin', 'super_admin', 'admin'];
     if (!allowedRoles.includes(req.body.role)) return res.status(400).json({ message: 'نقش کاربری معتبر نیست.' });

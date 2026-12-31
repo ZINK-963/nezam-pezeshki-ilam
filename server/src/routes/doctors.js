@@ -5,10 +5,10 @@ import { basename, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
-import jwt from 'jsonwebtoken';
 import multer from 'multer';
 import Doctor from '../models/Doctor.js';
 import DoctorRegistrationOtp from '../models/DoctorRegistrationOtp.js';
+import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
 const photoDirectory = resolve(dirname(fileURLToPath(import.meta.url)), '../../uploads/doctor-photos');
@@ -45,24 +45,6 @@ const reviewLimiter = rateLimit({
   legacyHeaders: false,
 });
 
-function requireAdmin(req, res, next) {
-  const secret = process.env.JWT_SECRET;
-  const authorization = req.get('authorization') || '';
-  const token = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
-  if (!secret || secret.length < 32 || !token) {
-    return res.status(401).json({ message: 'ورود مدیر سامانه لازم است.' });
-  }
-  try {
-    const claims = jwt.verify(token, secret);
-    if (typeof claims !== 'object' || !['admin', 'organization_admin', 'super_admin'].includes(claims.role)) {
-      return res.status(403).json({ message: 'دسترسی مدیر سامانه لازم است.' });
-    }
-    return next();
-  } catch {
-    return res.status(401).json({ message: 'نشست ورود معتبر نیست؛ دوباره وارد شوید.' });
-  }
-}
-
 function normalizeDigits(value) {
   return value.replace(/[۰-۹٠-٩]/g, (digit) => {
     const code = digit.charCodeAt(0);
@@ -76,7 +58,7 @@ function hashOtp(code) {
 }
 
 function devOtpEnabled() {
-  return process.env.NODE_ENV !== 'production'
+  return process.env.NODE_ENV === 'development'
     && process.env.ALLOW_DEV_OTP === 'true'
     && /^\d{6}$/.test(process.env.DEV_OTP_CODE || '');
 }
@@ -236,7 +218,7 @@ router.post('/registration/verify-otp', registrationLimiter, parseDoctorPhoto, a
   }
 });
 
-router.get('/pending', reviewLimiter, requireAdmin, async (_req, res, next) => {
+router.get('/pending', reviewLimiter, requireAuth(['admin.manage']), async (_req, res, next) => {
   try {
     const doctors = await Doctor.find({
       $or: [{ identityStatus: 'pending' }, { reviewStatus: 'pending' }],
@@ -247,7 +229,7 @@ router.get('/pending', reviewLimiter, requireAdmin, async (_req, res, next) => {
   }
 });
 
-router.get('/:doctorId/photo', reviewLimiter, requireAdmin, async (req, res, next) => {
+router.get('/:doctorId/photo', reviewLimiter, requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const doctor = await Doctor.findById(req.params.doctorId).select('photoUrl');
     if (!doctor?.photoUrl) return res.sendStatus(404);
@@ -285,7 +267,7 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-router.patch('/:doctorId/review', reviewLimiter, requireAdmin, async (req, res, next) => {
+router.patch('/:doctorId/review', reviewLimiter, requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const { identityStatus, reviewStatus, licenseStatus } = req.body;
     const validIdentityStatus = ['verified', 'rejected'].includes(identityStatus);

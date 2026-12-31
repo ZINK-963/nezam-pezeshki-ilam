@@ -29,7 +29,7 @@ router.post('/login', loginLimiter, async (req, res, next) => {
     if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
       return res.status(503).json({ message: 'ورود در حال حاضر پیکربندی نشده است.' });
     }
-    const token = jwt.sign({ sub: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '8h' });
+    const token = jwt.sign({ sub: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '1h' });
     res.json({ token, user: { id: user.id, name: user.name, role: user.role } });
   } catch (error) {
     next(error);

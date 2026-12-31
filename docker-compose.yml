@@ -6,6 +6,11 @@ services:
       - mongo-data:/data/db
     ports:
       - "127.0.0.1:27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
   api:
     build:
       context: .
@@ -16,8 +21,10 @@ services:
     environment:
       MONGODB_URI: mongodb://mongodb:27017/ilam-medical-council
       PORT: 4000
+      NODE_ENV: production
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
     ports:
       - "127.0.0.1:4000:4000"
     volumes:

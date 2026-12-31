@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -16,9 +16,10 @@ import adminRouter from './routes/admin.js';
 import contentRouter from './routes/content.js';
 import requireDatabase from './middleware/requireDatabase.js';
 
+const serverDirectory = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+dotenv.config({ path: resolve(serverDirectory, '../.env') });
 const app = express();
 const port = Number(process.env.PORT) || 4000;
-const serverDirectory = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const webDist = resolve(serverDirectory, '../client/dist');
 const doctorPhotoDirectory = resolve(serverDirectory, 'uploads/doctor-photos');
 

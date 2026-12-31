@@ -57,7 +57,7 @@ router.get('/units/:slug', async (req, res, next) => {
   }
 });
 
-router.post('/board', requireAuth(['*']), async (req, res, next) => {
+router.post('/board', requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const member = await BoardMember.create(req.body);
     await audit(req, 'board_member.created', 'BoardMember', member._id, null, member.toObject());
@@ -67,7 +67,7 @@ router.post('/board', requireAuth(['*']), async (req, res, next) => {
   }
 });
 
-router.patch('/board/:id', requireAuth(['*']), async (req, res, next) => {
+router.patch('/board/:id', requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const before = await BoardMember.findById(req.params.id);
     if (!before) return res.status(404).json({ message: 'عضو هیئت‌مدیره پیدا نشد.' });
@@ -81,7 +81,7 @@ router.patch('/board/:id', requireAuth(['*']), async (req, res, next) => {
   }
 });
 
-router.delete('/board/:id', requireAuth(['*']), async (req, res, next) => {
+router.delete('/board/:id', requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const member = await BoardMember.findById(req.params.id);
     if (!member) return res.status(404).json({ message: 'عضو هیئت‌مدیره پیدا نشد.' });
@@ -94,7 +94,7 @@ router.delete('/board/:id', requireAuth(['*']), async (req, res, next) => {
   }
 });
 
-router.post('/units', requireAuth(['*']), async (req, res, next) => {
+router.post('/units', requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const unit = await OrganizationUnit.create(req.body);
     await audit(req, 'organization_unit.created', 'OrganizationUnit', unit._id, null, unit.toObject());
@@ -104,7 +104,7 @@ router.post('/units', requireAuth(['*']), async (req, res, next) => {
   }
 });
 
-router.patch('/units/:id', requireAuth(['*']), async (req, res, next) => {
+router.patch('/units/:id', requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const before = await OrganizationUnit.findById(req.params.id);
     if (!before) return res.status(404).json({ message: 'واحد سازمانی پیدا نشد.' });
@@ -118,7 +118,7 @@ router.patch('/units/:id', requireAuth(['*']), async (req, res, next) => {
   }
 });
 
-router.delete('/units/:id', requireAuth(['*']), async (req, res, next) => {
+router.delete('/units/:id', requireAuth(['admin.manage']), async (req, res, next) => {
   try {
     const unit = await OrganizationUnit.findById(req.params.id);
     if (!unit) return res.status(404).json({ message: 'واحد سازمانی پیدا نشد.' });
